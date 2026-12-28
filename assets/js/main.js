@@ -222,12 +222,134 @@
     iniciar();
   }
 
+  // ===== Visuales de las cifras: recorrido, mapa y fachada =====
+  // Sin JS o con movimiento reducido queda el estado final, que ya está en el HTML
+  function initVisuales(repetirConteo) {
+    const recorrido = $('.recorrido');
+    const mapa = $('.mapa-sj');
+    const fachada = $('.fachada');
+    if (!recorrido || !mapa || !fachada) return;
+    if (reduceMotion.matches || !('IntersectionObserver' in window) || !fachada.animate) return;
+
+    let vuelta = 0; // corta lo que quede en marcha de la corrida anterior
+    const alVer = (el, fn) => {
+      const v = vuelta;
+      const io = new IntersectionObserver((entradas) => {
+        if (v !== vuelta) { io.disconnect(); return; }
+        if (!entradas.some((en) => en.isIntersecting)) return;
+        io.disconnect();
+        fn();
+      }, { threshold: 0.5 });
+      io.observe(el);
+    };
+
+    // Tarjetas de 2003 a 2027: cada una llega al frente y empuja a las anteriores hacia atrás
+    const tarjetas = $$('.recorrido__c', recorrido);
+    const ubicar = (t) => tarjetas.forEach((c, i) => c.style.setProperty('--d', (t - i).toFixed(3)));
+    const recorrer = () => {
+      const v = vuelta;
+      const inicio = performance.now();
+      const paso = (ahora) => {
+        if (v !== vuelta) return;
+        const p = Math.min(Math.max(ahora - inicio, 0) / 3000, 1);
+        const suave = p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2;
+        ubicar((tarjetas.length - 1) * suave);
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+
+    // Departamentos de a uno, con el contador a la par
+    const n = $('#deptos-n');
+    const deptos = $$('path', mapa);
+    const encender = () => {
+      const v = vuelta;
+      deptos.forEach((p, i) => setTimeout(() => {
+        if (v !== vuelta) return;
+        p.classList.add('on');
+        n.textContent = String(i + 1);
+      }, 300 + i * 230));
+    };
+
+    // Fachada: cada trazo en el orden del HTML, de los cimientos al alero
+    const trazos = [...fachada.children];
+    const obra = trazos.map((el, i) => {
+      const a = el.animate([
+        { strokeDasharray: 1, strokeDashoffset: 1, fillOpacity: 0 },
+        { strokeDasharray: 1, strokeDashoffset: 0, fillOpacity: 0, offset: 0.6 },
+        { strokeDasharray: 1, strokeDashoffset: 0, fillOpacity: 1 },
+      ], { duration: 500, delay: (i / trazos.length) * 3200, easing: 'ease-out', fill: 'backwards' });
+      a.pause();
+      return a;
+    });
+
+    // Todo al punto de partida; cada visual arranca cuando se ve
+    const preparar = () => {
+      vuelta += 1;
+      ubicar(0);
+      mapa.classList.add('apagado');
+      deptos.forEach((p) => p.classList.remove('on'));
+      n.textContent = '0';
+      obra.forEach((a) => { a.pause(); a.currentTime = 0; });
+    };
+    const armar = () => {
+      alVer(recorrido, recorrer);
+      alVer(mapa, encender);
+      alVer(fachada, () => obra.forEach((a) => a.play()));
+    };
+    preparar();
+    armar();
+
+    // Clic en el título: centra la sección y repite. El botón se crea acá porque sin animación no hace nada
+    const grilla = $('.cifras__grid');
+    const bloque = grilla.parentElement;
+    const encabezado = $('.sec__head', bloque);
+    const rotulo = $('.eyebrow', encabezado);
+    const boton = crear('button', 'cifras__repetir', rotulo.textContent);
+    boton.type = 'button';
+    boton.title = 'Repetir la animación';
+    rotulo.replaceChildren(boton);
+    encabezado.classList.add('es-repetible');
+
+    const centrar = () => new Promise((listo) => {
+      const alto = $('.site-header').offsetHeight;
+      const caja = bloque.getBoundingClientRect();
+      // Si no entra entera (celular), se alinea arriba
+      const margen = Math.max(16, (window.innerHeight - alto - caja.height) / 2);
+      const antes = window.scrollY;
+      window.scrollTo({ top: antes + caja.top - alto - margen, behavior: 'smooth' });
+      const fin = () => {
+        document.removeEventListener('scrollend', fin);
+        clearTimeout(tope);
+        listo();
+      };
+      // Safari viejo no avisa el fin del scroll, y si ya estaba centrada no hay scroll
+      const tope = setTimeout(fin, 1000);
+      document.addEventListener('scrollend', fin);
+    });
+
+    let ocupado = false;
+    encabezado.addEventListener('click', async () => {
+      if (ocupado) return;
+      ocupado = true;
+      grilla.classList.add('reiniciando');
+      await Promise.all([centrar(), new Promise((listo) => setTimeout(listo, 350))]);
+      preparar();
+      repetirConteo();
+      grilla.classList.remove('reiniciando');
+      armar();
+      ocupado = false;
+    });
+  }
+
   // ===== Cifras con conteo =====
   function initCifras() {
     const items = $$('[data-count]');
     if (!items.length) return;
 
+    let vuelta = 0;
     const animar = (el) => {
+      const v = vuelta;
       const destino = Number(el.dataset.count);
       const prefijo = el.dataset.prefix || '';
       const sufijo = el.dataset.suffix || '';
@@ -236,10 +358,11 @@
         el.textContent = formato(destino);
         return;
       }
-      const DURACION = 1400;
+      const DURACION = Number(el.dataset.dur) || 1400;
       const inicio = performance.now();
       const paso = (ahora) => {
-        const p = Math.min((ahora - inicio) / DURACION, 1);
+        if (v !== vuelta) return;
+        const p = Math.min(Math.max(ahora - inicio, 0) / DURACION, 1);
         const suave = 1 - Math.pow(1 - p, 3);
         el.textContent = formato(Math.round(destino * suave));
         if (p < 1) requestAnimationFrame(paso);
@@ -257,7 +380,15 @@
       });
     }, { threshold: 0.6 });
 
-    items.forEach((el) => io.observe(el));
+    const observar = () => items.forEach((el) => io.observe(el));
+    observar();
+    return () => {
+      vuelta += 1;
+      items.forEach((el) => {
+        el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || '');
+      });
+      observar();
+    };
   }
 
   // ===== Obras =====
@@ -700,7 +831,7 @@
     initTelefono();
     initMenu();
     initCarrusel();
-    initCifras();
+    initVisuales(initCifras());
     initFiltros();
     initFicha();
     initFormulario();

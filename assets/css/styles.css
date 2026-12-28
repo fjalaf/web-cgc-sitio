@@ -339,7 +339,53 @@ html:not([data-revision]) .ph--hero .ph__label { display: none; }
 }
 .cifra__t { font-size: 15px; color: var(--texto-suave); }
 @media (min-width: 900px) { .cifras__grid { grid-template-columns: repeat(3, 1fr); } .cifra__n { white-space: nowrap; } }
-@media (max-width: 899px) { .cifra:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* El título repite la animación (el botón lo crea main.js) */
+.es-repetible { cursor: pointer; }
+.cifras__repetir {
+  padding: 12px 0; margin: -12px 0; border: 0; background: none; cursor: pointer;
+  text-transform: inherit; letter-spacing: inherit;
+}
+.es-repetible:hover .cifras__repetir { color: var(--acento-fuerte); }
+.cifras__grid { transition: opacity .3s; }
+.cifras__grid.reiniciando { opacity: 0; }
+/* Fila 1: visual (recorrido, mapa, fachada). Fila 2: número y leyenda */
+.cifra__v { width: 100%; height: 250px; margin-bottom: 12px; }
+.recorrido { position: relative; perspective: 900px; overflow: hidden; }
+.recorrido__p { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+/* --d: profundidad de la tarjeta. 0 = al frente; negativa = todavía no llegó. main.js la anima;
+   acá está el estado final (no va en style="": lo bloquea la CSP) */
+.recorrido__c {
+  --d: 7;
+  --p: clamp(-1, var(--d), 7);
+  position: absolute; left: -58px; top: -72px; width: 116px; height: 144px;
+  border-radius: 8px; overflow: hidden; background: var(--gris-claro);
+  box-shadow: 0 4px 12px rgba(3,34,46,.2);
+  opacity: min(1 + 1.5 * var(--p), 5.8 - var(--p));
+  transform: translate3d(calc(var(--p) * 56px - 92px), calc(var(--p) * -16px + 20px), calc(var(--p) * -70px)) rotateY(32deg);
+}
+.recorrido__c:nth-last-child(1) { --d: 0; }
+.recorrido__c:nth-last-child(2) { --d: 1; }
+.recorrido__c:nth-last-child(3) { --d: 2; }
+.recorrido__c:nth-last-child(4) { --d: 3; }
+.recorrido__c:nth-last-child(5) { --d: 4; }
+.recorrido__c:nth-last-child(6) { --d: 5; }
+.recorrido__c img { width: 100%; height: 100%; object-fit: cover; }
+.recorrido__c--anio { display: grid; place-items: center; background: var(--negro); color: var(--blanco); font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+/* Columnas angostas: el recorrido entero se achica para no cortarse */
+@media (max-width: 389px) { .recorrido__p { transform: scale(.88); } }
+@media (min-width: 900px) and (max-width: 1199px) { .recorrido__p { transform: scale(.74); } }
+.mapa-sj { padding: 14px 0; }
+.mapa-sj path { fill: var(--acento-fuerte); stroke: var(--blanco); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .6s, stroke .6s; }
+.mapa-sj.apagado path:not(.on) { fill: var(--gris-claro); stroke: var(--acento-fuerte); }
+.fachada > * { fill: none; stroke: var(--negro); stroke-width: .9; }
+.fachada .h { fill: var(--borde-claro); }
+.fachada .b { fill: var(--acento-fuerte); }
+.fachada .v { fill: var(--gris-claro); stroke: var(--acento-fuerte); }
+.fachada .m { fill: var(--blanco); }
+.fachada .f { stroke: var(--campo-borde); stroke-width: .6; }
+.fachada .a { fill: var(--gris-claro); stroke: var(--campo-borde); }
+.fachada .c { stroke: var(--acento-fuerte); stroke-width: .6; }
+@media (max-width: 899px) { .cifras__grid { grid-template-columns: 1fr; } }
 /* Escritorio: el título de la sección va en una línea (mismo espacio que antes) */
 @media (min-width: 900px) {
   #cifras .sec__head { max-width: none; }
