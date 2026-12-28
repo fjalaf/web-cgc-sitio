@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- El sitio es solo claro: evita que modo oscuro forzado o Dark Reader lo recoloreen -->
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
   <title>CGC Construcciones | Constructora en San Juan, Argentina</title>
   <script>if (/[?&]revision(=|&|$)/.test(location.search)) document.documentElement.setAttribute("data-revision", "");</script>
   <meta name="description" content="CGC Construcciones S.R.L., constructora sanjuanina desde 2003. Obras civiles, de saneamiento e hidráulicas, públicas y privadas, en toda la provincia de San Juan.">
@@ -28,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261217">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261228">
 
   <script type="application/ld+json">
   {
@@ -51,7 +54,7 @@
   }
   </script>
 
-  <script src="assets/js/main.js?v=20261223" defer></script>
+  <script src="assets/js/main.js?v=20261228" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -85,16 +88,26 @@
     <!-- 2. Portada -->
     <section class="hero" id="inicio" aria-labelledby="h1-inicio">
       <div class="carousel" aria-roledescription="carrusel" aria-label="Fotos de obras">
-        <div class="slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 3" aria-hidden="false">
-          <img class="slide__foto" src="assets/img/galpon-pasera-1.webp" width="1280" height="590" alt="Galpón industrial ejecutado por CGC">
+        <div class="slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" aria-hidden="false" data-render>
+          <img class="slide__foto" src="assets/img/edificio-santiago-1.webp" width="1254" height="1254" alt="Render del proyecto Edificio Santiago: fachada">
         </div>
-        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" aria-hidden="true">
+        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6" aria-hidden="true" data-render>
+          <img class="slide__foto" src="assets/img/edificio-santiago-2.webp" width="1688" height="932" alt="Render del proyecto Edificio Santiago: detalle del ingreso" loading="lazy">
+        </div>
+        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6" aria-hidden="true" data-render>
+          <img class="slide__foto" src="assets/img/edificio-santiago-3.webp" width="1668" height="943" alt="Render del proyecto Edificio Santiago: sala de espera" loading="lazy">
+        </div>
+        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6" aria-hidden="true">
+          <img class="slide__foto" src="assets/img/galpon-pasera-1.webp" width="1280" height="590" alt="Galpón industrial ejecutado por CGC" loading="lazy">
+        </div>
+        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6" aria-hidden="true">
           <img class="slide__foto" src="assets/img/fabrica-aceite-oliva-1.webp" width="1152" height="864" alt="Fábrica de aceite de oliva ejecutada por CGC" loading="lazy">
         </div>
-        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" aria-hidden="true">
+        <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6" aria-hidden="true">
           <img class="slide__foto" src="assets/img/scania-1.webp" width="807" height="455" alt="Concesionario Scania ejecutado por CGC" loading="lazy">
         </div>
       </div>
+      <p class="hero__nota" aria-hidden="true">Render de proyecto</p>
 
       <div class="wrap hero__inner">
         <p class="eyebrow">Constructora sanjuanina · Desde 2003</p>
@@ -112,7 +125,7 @@
         <button class="car-btn" type="button" data-car="-1" aria-label="Foto anterior">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <p class="car-count"><span id="car-n">1</span>/3</p>
+        <p class="car-count"><span id="car-n">1</span>/6</p>
         <button class="car-btn" type="button" data-car="1" aria-label="Foto siguiente">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
@@ -454,7 +467,7 @@
           <p class="eyebrow">Nuestro equipo</p>
           <h2 id="h2-equipo" class="mt-14">Las personas detrás de cada obra.</h2>
           <div class="marco marco--mt">
-            <img src="assets/img/equipo-grupal.webp" width="1600" height="964" alt="Equipo de CGC Construcciones" loading="lazy">
+            <img src="assets/img/equipo-grupal-2026.webp" width="1561" height="1008" alt="Equipo de CGC Construcciones" loading="lazy">
           </div>
         </div>
         <div class="organigrama" role="group" aria-label="Organigrama de CGC por área de trabajo">

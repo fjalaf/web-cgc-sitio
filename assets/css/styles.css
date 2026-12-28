@@ -5,6 +5,7 @@
 
 /* ----- Tokens ----- */
 :root {
+  color-scheme: only light;
   --negro: #03222E;             /* petróleo profundo del logo (texto "CGC") */
   --panel: #0A3242;
   --borde-oscuro: #1B4656;
@@ -238,6 +239,10 @@ h2 {
 .slide.is-active { opacity: 1; }
 .slide__foto { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* Rótulo de renders: fuera del carrusel para quedar por encima del degradado */
+.hero__nota { display: none; position: absolute; z-index: 2; left: 16px; bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--blanco); }
+.hero:has(.slide.is-active[data-render]) .hero__nota { display: block; }
+
 .hero__inner {
   position: relative; z-index: 2;
   padding-top: 96px; padding-bottom: 104px;
@@ -258,20 +263,12 @@ h2 {
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 /* Escritorio: la portada ocupa toda la pantalla visible (debajo del header) */
 @media (min-width: 900px) {
-  :root { --header-h: 152px; }
-  .logo__img { height: 140px; }
+  :root { --header-h: 112px; }
+  .logo__img { height: 96px; }
   .nav a { font-size: 17px; }
-  /* Variante: header con degradado de blanco a transparente, superpuesto a la portada (que llega hasta arriba) */
-  .site-header {
-    background: linear-gradient(to bottom, rgba(255,255,255,.94) 0%, rgba(255,255,255,.7) 55%, rgba(255,255,255,0) 100%);
-    border-bottom-color: transparent;
-    transition: background-color .25s ease;
-  }
-  .site-header .logo__img { background: none; mix-blend-mode: multiply; }
-  /* Al bajar, la barra vuelve a blanco sólido para que se lea sobre cualquier sección */
-  .site-header.is-scrolled { background: var(--blanco); border-bottom-color: var(--borde-claro); }
-  .hero { min-height: 100svh; margin-top: calc(-1 * var(--header-h)); align-items: center; }
-  .hero__inner { padding-top: calc(12vh + var(--header-h)); padding-bottom: 0; }
+  /* Header blanco sólido (como mobile): la portada empieza debajo y completa la pantalla */
+  .hero { min-height: calc(100svh - var(--header-h)); align-items: center; }
+  .hero__inner { padding-top: 48px; padding-bottom: 48px; }
   .hero h1 { font-size: clamp(56px, 6.2vw, 96px); }
 }
 
@@ -651,7 +648,7 @@ html.ficha-abierta { overflow: hidden; }
 .sec--negro .marco::before { border-color: var(--acento); }
 .marco > .ph { position: relative; z-index: 1; border-radius: var(--radio); }
 .marco > img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: var(--radio); }
-.marco--mt { margin-top: 40px; }
+.marco--mt { margin-top: 40px; aspect-ratio: 1561 / 1008; } /* foto grupal entera: con 4/5 quedaba gente afuera */
 .mt-14 { margin-top: 14px; }
 
 /* ----- Empresa: edificio (misión, visión y valores) -----

@@ -661,15 +661,6 @@
     }
   }
 
-  // ===== Header: degradado sobre la portada, sólido al hacer scroll =====
-  function initHeaderScroll() {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-    const marcar = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-    window.addEventListener('scroll', marcar, { passive: true });
-    marcar();
-  }
-
   // ===== La empresa: edificio (valores colapsables, ascensor y entrada) =====
   function initEdificio() {
     const edificio = document.querySelector('.edificio');
@@ -710,7 +701,6 @@
     initMenu();
     initCarrusel();
     initCifras();
-    initHeaderScroll();
     initFiltros();
     initFicha();
     initFormulario();
