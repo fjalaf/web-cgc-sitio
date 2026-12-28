@@ -183,7 +183,8 @@
 
     const slides = $$('.slide', car);
     const contador = $('#car-n');
-    const INTERVALO = 6000;
+    const INTERVALO = 5000;
+    const TRAS_ENTRADA = 3500; // se suma a la entrada: la primera foto dura un poco más
     let actual = 0;
     let timer = null;
 
@@ -197,22 +198,23 @@
     }
 
     function detener() {
-      clearInterval(timer);
+      clearTimeout(timer);
       timer = null;
     }
 
-    function iniciar() {
+    function iniciar(primera = INTERVALO) {
       detener();
-      if (reduceMotion.matches) return;
-      timer = setInterval(() => mostrar(actual + 1), INTERVALO);
+      // Durante la entrada la foto se queda quieta
+      if (reduceMotion.matches || document.documentElement.classList.contains('intro')) return;
+      if (hero.matches(':focus-within')) return;
+      timer = setTimeout(() => { mostrar(actual + 1); iniciar(); }, primera);
     }
 
     $$('[data-car]', hero).forEach((b) => {
       b.addEventListener('click', () => mostrar(actual + Number(b.dataset.car)));
     });
 
-    hero.addEventListener('mouseenter', detener);
-    hero.addEventListener('mouseleave', iniciar);
+    // Sin pausa con el mouse: la portada ocupa toda la pantalla y quedaría siempre detenida
     hero.addEventListener('focusin', detener);
     hero.addEventListener('focusout', (e) => {
       if (!hero.contains(e.relatedTarget)) iniciar();
@@ -220,7 +222,11 @@
 
     mostrar(0);
     iniciar();
+    document.addEventListener('intro-fin', () => iniciar(TRAS_ENTRADA));
   }
+
+  // Las cifras arrancan con la imagen entera a la vista y separada del borde de abajo
+  const BIEN_UBICADA = { threshold: 0.95, rootMargin: '0px 0px -15% 0px' };
 
   // ===== Visuales de las cifras: recorrido, mapa y fachada =====
   // Sin JS o con movimiento reducido queda el estado final, que ya está en el HTML
@@ -239,7 +245,7 @@
         if (!entradas.some((en) => en.isIntersecting)) return;
         io.disconnect();
         fn();
-      }, { threshold: 0.5 });
+      }, BIEN_UBICADA);
       io.observe(el);
     };
 
@@ -251,7 +257,7 @@
       const inicio = performance.now();
       const paso = (ahora) => {
         if (v !== vuelta) return;
-        const p = Math.min(Math.max(ahora - inicio, 0) / 3000, 1);
+        const p = Math.min(Math.max(ahora - inicio, 0) / 4000, 1);
         const suave = p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2;
         ubicar((tarjetas.length - 1) * suave);
         if (p < 1) requestAnimationFrame(paso);
@@ -268,7 +274,7 @@
         if (v !== vuelta) return;
         p.classList.add('on');
         n.textContent = String(i + 1);
-      }, 300 + i * 230));
+      }, 200 + i * 140));
     };
 
     // Fachada: cada trazo en el orden del HTML, de los cimientos al alero
@@ -278,7 +284,7 @@
         { strokeDasharray: 1, strokeDashoffset: 1, fillOpacity: 0 },
         { strokeDasharray: 1, strokeDashoffset: 0, fillOpacity: 0, offset: 0.6 },
         { strokeDasharray: 1, strokeDashoffset: 0, fillOpacity: 1 },
-      ], { duration: 500, delay: (i / trazos.length) * 3200, easing: 'ease-out', fill: 'backwards' });
+      ], { duration: 600, delay: (i / trazos.length) * 4100, easing: 'ease-out', fill: 'backwards' });
       a.pause();
       return a;
     });
@@ -308,24 +314,35 @@
     const boton = crear('button', 'cifras__repetir', rotulo.textContent);
     boton.type = 'button';
     boton.title = 'Repetir la animación';
+    boton.setAttribute('aria-label', `${boton.textContent}: repetir animación`);
+    boton.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg>');
+    const leyenda = crear('span', 'cifras__leyenda', 'Reproducir animación');
+    leyenda.setAttribute('aria-hidden', 'true');
+    boton.append(leyenda);
     rotulo.replaceChildren(boton);
     encabezado.classList.add('es-repetible');
 
+    // Desplazamiento propio: el "smooth" del navegador es corto y no deja elegir la curva
     const centrar = () => new Promise((listo) => {
       const alto = $('.site-header').offsetHeight;
       const caja = bloque.getBoundingClientRect();
       // Si no entra entera (celular), se alinea arriba
       const margen = Math.max(16, (window.innerHeight - alto - caja.height) / 2);
-      const antes = window.scrollY;
-      window.scrollTo({ top: antes + caja.top - alto - margen, behavior: 'smooth' });
-      const fin = () => {
-        document.removeEventListener('scrollend', fin);
-        clearTimeout(tope);
+      const desde = window.scrollY;
+      const distancia = caja.top - alto - margen;
+      const duracion = Math.abs(distancia) < 2 ? 0 : Math.min(1000 + Math.abs(distancia), 1600);
+      const inicio = performance.now();
+      let soltado = false;
+      const soltar = () => { soltado = true; }; // si la persona mueve la página, manda ella
+      ['wheel', 'touchmove'].forEach((e) => window.addEventListener(e, soltar, { passive: true }));
+      const paso = (ahora) => {
+        const p = duracion ? Math.min(Math.max(ahora - inicio, 0) / duracion, 1) : 1;
+        if (!soltado) window.scrollTo({ top: desde + distancia * (0.5 - Math.cos(Math.PI * p) / 2), behavior: 'instant' });
+        if (p < 1 && !soltado) { requestAnimationFrame(paso); return; }
+        ['wheel', 'touchmove'].forEach((e) => window.removeEventListener(e, soltar));
         listo();
       };
-      // Safari viejo no avisa el fin del scroll, y si ya estaba centrada no hay scroll
-      const tope = setTimeout(fin, 1000);
-      document.addEventListener('scrollend', fin);
+      requestAnimationFrame(paso);
     });
 
     let ocupado = false;
@@ -333,7 +350,7 @@
       if (ocupado) return;
       ocupado = true;
       grilla.classList.add('reiniciando');
-      await Promise.all([centrar(), new Promise((listo) => setTimeout(listo, 350))]);
+      await Promise.all([centrar(), new Promise((listo) => setTimeout(listo, 500))]);
       preparar();
       repetirConteo();
       grilla.classList.remove('reiniciando');
@@ -375,12 +392,13 @@
     const io = new IntersectionObserver((entradas) => {
       entradas.forEach((en) => {
         if (!en.isIntersecting) return;
-        animar(en.target);
+        animar($('[data-count]', en.target.parentElement));
         io.unobserve(en.target);
       });
-    }, { threshold: 0.6 });
+    }, BIEN_UBICADA);
 
-    const observar = () => items.forEach((el) => io.observe(el));
+    // Se mira la imagen de la columna, para que el número arranque junto con ella
+    const observar = () => items.forEach((el) => io.observe(el.parentElement.firstElementChild));
     observar();
     return () => {
       vuelta += 1;
@@ -429,6 +447,75 @@
     return art;
   }
 
+  // Las tarjetas llegan desde el fondo, giradas, a medida que entran en pantalla
+  let verObras = null;
+  function aparecerObras(grid) {
+    if (verObras) verObras.disconnect();
+    if (reduceMotion.matches || !('IntersectionObserver' in window) || !grid.animate) return;
+    const entradas = new Map([...grid.children].map((t) => {
+      const a = t.animate(
+        [{ opacity: 0, filter: 'blur(5px)', transform: 'perspective(900px) translate3d(24px, 40px, -260px) rotateX(0deg) rotateY(-42deg)' }, {}],
+        { duration: 900, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' });
+      a.pause();
+      return [t, a];
+    }));
+    verObras = new IntersectionObserver((vistas, io) => {
+      vistas.filter((v) => v.isIntersecting).forEach((v, i) => {
+        io.unobserve(v.target);
+        const a = entradas.get(v.target);
+        a.effect.updateTiming({ delay: i * 80 });
+        a.play();
+      });
+    }, { threshold: 0.1 });
+    entradas.forEach((a, t) => verObras.observe(t));
+  }
+
+  // Con mouse, cada tarjeta de Obras y la foto del equipo se inclinan hacia el cursor según la cercanía
+  function initCursor3D(seccion, elementos, GIRO) {
+    if (!seccion || reduceMotion.matches) return;
+    const ALCANCE = 180; // px desde el borde de la tarjeta
+    const limitar = (n) => Math.max(-1, Math.min(1, n));
+    const estados = new WeakMap();
+    let cursor = null;
+    let pedido = 0;
+
+    const cuadro = () => {
+      pedido = 0;
+      let sigue = false;
+      const tarjetas = $$(elementos, seccion);
+      const cajas = tarjetas.map((t) => t.getBoundingClientRect());
+      tarjetas.forEach((t, i) => {
+        const c = cajas[i];
+        const e = estados.get(t) || { x: 0, y: 0, cerca: 0 };
+        const meta = { x: 0, y: 0, cerca: 0 };
+        if (cursor) {
+          const fuera = Math.hypot(Math.max(c.left - cursor.x, 0, cursor.x - c.right), Math.max(c.top - cursor.y, 0, cursor.y - c.bottom));
+          meta.cerca = Math.max(0, 1 - fuera / ALCANCE);
+          meta.x = limitar((cursor.x - c.left) / c.width * 2 - 1) * meta.cerca;
+          meta.y = limitar((cursor.y - c.top) / c.height * 2 - 1) * meta.cerca;
+        }
+        const falta = Math.max(...Object.keys(meta).map((k) => Math.abs(meta[k] - e[k])));
+        if (!falta) return;
+        Object.keys(meta).forEach((k) => { e[k] = falta < 0.004 ? meta[k] : e[k] + (meta[k] - e[k]) * 0.14; });
+        estados.set(t, e);
+        if (falta >= 0.004) sigue = true;
+        t.style.setProperty('--rx', `${(-e.y * GIRO).toFixed(2)}deg`);
+        t.style.setProperty('--ry', `${(e.x * GIRO).toFixed(2)}deg`);
+        t.style.setProperty('--cerca', e.cerca.toFixed(3));
+        t.style.setProperty('--luz', `${(50 + e.x * 50).toFixed(1)}% ${(50 + e.y * 50).toFixed(1)}%`);
+      });
+      if (sigue) pedir();
+    };
+    const pedir = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
+
+    seccion.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cursor = { x: e.clientX, y: e.clientY };
+      pedir();
+    });
+    seccion.addEventListener('pointerleave', () => { cursor = null; pedir(); });
+  }
+
   function render() {
     const grid = $('#grid-obras');
     const estado = $('#obras-estado');
@@ -439,12 +526,18 @@
     listaActual = lista;
     grid.classList.toggle('grid-obras--mosaico', filtroActual === 'todas');
     grid.replaceChildren(...lista.map(tarjeta));
+    aparecerObras(grid);
     estado.textContent = lista.length
       ? `Mostrando ${lista.length} ${lista.length === 1 ? 'obra' : 'obras'}.`
       : 'Todavía no hay obras en esta categoría.';
   }
 
   async function cargarObras() {
+    // intro.js usa este alto si se recarga (la página siempre abre con todas las obras)
+    window.addEventListener('pagehide', () => {
+      if (filtroActual !== 'todas' || !listaActual.length) return;
+      try { sessionStorage.setItem('cgc-alto-obras', JSON.stringify([window.innerWidth, $('#grid-obras').offsetHeight])); } catch (err) { /* sin almacenamiento */ }
+    });
     try {
       const r = await fetch('data/obras.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -456,6 +549,7 @@
       $('#grid-obras').replaceChildren();
       $('#obras-estado').textContent = 'No pudimos cargar las obras. Probá recargar la página.';
     }
+    document.documentElement.style.removeProperty('--alto-obras');
   }
 
   // Oculta los filtros de categorías sin obras visibles
@@ -471,6 +565,10 @@
     botones.forEach((b) => {
       b.addEventListener('click', () => {
         filtroActual = b.dataset.filtro;
+        // En celular no hay cursor: el rebote confirma el toque
+        if (!reduceMotion.matches && b.animate) {
+          b.animate([{ transform: 'scale(.93)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+        }
         botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
         render();
       });
@@ -483,20 +581,66 @@
   let indiceObra = 0;
   let indiceFoto = 0;
 
-  function mostrarFoto(k) {
+  // dir: 1 entra desde la derecha, -1 desde la izquierda, 0 sin animación
+  function mostrarFoto(k, dir = Math.sign(k - indiceFoto)) {
     const fotos = (obraActual && obraActual.fotos) || [];
     if (!fotos.length) return;
     const n = fotos.length;
     indiceFoto = (k + n) % n;
     const caja = $('#ficha-foto');
     const etiqueta = `Foto ${indiceFoto + 1} de ${n} · ${obraActual.nombre}`;
-    caja.replaceChildren(imgFoto(fotos[indiceFoto], etiqueta));
+    const nueva = imgFoto(fotos[indiceFoto], etiqueta);
+    const anterior = $$('img', caja).pop();
+    if (dir && anterior && !reduceMotion.matches && nueva.animate) barrerFoto(caja, anterior, nueva, dir);
+    else caja.replaceChildren(nueva);
     caja.appendChild(crear('span', 'ficha__contador', `${indiceFoto + 1} / ${n}`));
-    $$('.ficha__mini', $('#ficha-miniaturas')).forEach((b, i) =>
-      b.setAttribute('aria-current', String(i === indiceFoto)));
+    const minis = $$('.ficha__mini', $('#ficha-miniaturas'));
+    const previa = minis.find((b) => b.getAttribute('aria-current') === 'true');
+    minis.forEach((b, i) => b.setAttribute('aria-current', String(i === indiceFoto)));
+    const activa = minis[indiceFoto];
+    // En celular no entran todas: la tira se corre para que la activa quede al centro
+    const tira = $('#ficha-miniaturas');
+    const [rt, ra] = [tira, activa].map((el) => el.getBoundingClientRect());
+    tira.scrollBy({ left: ra.left + ra.width / 2 - rt.left - rt.width / 2, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    // El marco se desliza desde la miniatura anterior
+    if (previa && previa !== activa && !reduceMotion.matches && activa.animate) {
+      activa.animate(
+        [{ transform: `translateX(${previa.getBoundingClientRect().left - activa.getBoundingClientRect().left}px)` }, { transform: 'none' }],
+        { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)', pseudoElement: '::after' });
+    }
   }
 
-  function mostrarObra(i) {
+  // La foto nueva se descubre sobre la anterior, que queda debajo hasta que termina
+  function barrerFoto(caja, anterior, nueva, dir) {
+    anterior.alt = '';
+    caja.replaceChildren(anterior, nueva);
+    const barrido = nueva.animate([
+      { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: `translateX(${dir * 5}%) scale(1.06)` },
+      { clipPath: 'inset(0)', transform: 'none' },
+    ], { duration: 520, easing: 'cubic-bezier(.3, .7, .15, 1)', fill: 'backwards' });
+    barrido.pause();
+    barrido.onfinish = () => anterior.remove();
+    // Espera a que la imagen esté lista, para no descubrir un hueco
+    nueva.decode().catch(() => {}).then(() => barrido.play());
+  }
+
+  // Los datos entran en cascada: al abrir suben; al cambiar de obra llegan del lado hacia donde se avanza
+  let entradaFicha = [];
+  function entrarFicha(dir, espera) {
+    entradaFicha.forEach((a) => a.cancel());
+    entradaFicha = [];
+    const ficha = $('#ficha');
+    if (reduceMotion.matches || !ficha.animate) return;
+    const desde = { opacity: 0, transform: dir ? `translateX(${dir * 24}px)` : 'translateY(14px)' };
+    // Las filas se trazan de izquierda a derecha, con su línea
+    const trazo = { clipPath: 'inset(0 100% 0 0)' };
+    entradaFicha = [
+      ...[$('#ficha-cat'), $('#ficha-titulo'), $('#ficha-miniaturas'), ...$$('.ficha__dato', ficha)].map((el) => [el, [desde, {}]]),
+      ...[...$('#ficha-dl').children].map((el) => [el, [trazo, { clipPath: 'inset(0)' }]]),
+    ].map(([el, cuadros], i) => el.animate(cuadros, { duration: 340, delay: espera + i * 30, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
+  }
+
+  function mostrarObra(i, dir = 0) {
     indiceObra = i;
     const obra = listaActual[i];
     obraActual = obra;
@@ -545,7 +689,7 @@
     mini.hidden = !hayVarias;
 
     if (fotos.length) {
-      mostrarFoto(0);
+      mostrarFoto(0, dir);
     } else {
       $('#ficha-foto').replaceChildren(placeholderFoto(`Foto · ${obra.nombre}`));
     }
@@ -555,8 +699,54 @@
 
   function moverObra(paso) {
     const n = listaActual.length;
-    mostrarObra((indiceObra + paso + n) % n);
+    mostrarObra((indiceObra + paso + n) % n, n > 1 ? paso : 0);
+    entrarFicha(paso, 0);
     $('#ficha').scrollTop = 0;
+  }
+
+  // Zoom entre la tarjeta y la ficha. Al cerrar vuelve a la tarjeta de la obra que se estaba viendo
+  let zoomActual = [];
+  function zoomFicha(cerrando) {
+    const dialogo = $('#ficha');
+    if (reduceMotion.matches || !dialogo.animate) return null;
+    const tarjetaObra = $('#grid-obras').children[indiceObra];
+    const c = tarjetaObra.getBoundingClientRect();
+    const d = dialogo.getBoundingClientRect();
+    const dx = c.left + c.width / 2 - (d.left + d.width / 2);
+    const dy = c.top + c.height / 2 - (d.top + d.height / 2);
+    const escala = c.width / d.width;
+    const recorte = Math.max(0, (d.height - c.height / escala) / 2);
+    const giro = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2))) * -28;
+    const cuadros = [
+      { opacity: 0, clipPath: `inset(${recorte}px 0px round 20px)`, transform: `perspective(1600px) translate3d(${dx}px, ${dy}px, 0) rotateY(${giro}deg) scale(${escala})` },
+      { opacity: 1, offset: 0.25 },
+      // el recorte termina por fuera para no cortar el resplandor
+      { opacity: 1, clipPath: 'inset(-80px -80px round 20px)', transform: 'perspective(1600px) translate3d(0, 0, 0) rotateY(0deg) scale(1)' },
+    ];
+    const opciones = { duration: cerrando ? 420 : 720, easing: cerrando ? 'cubic-bezier(.5, 0, .3, 1)' : 'cubic-bezier(.6, .05, .15, 1)', direction: cerrando ? 'reverse' : 'normal', fill: 'both' };
+    zoomActual = [
+      dialogo.animate(cuadros, opciones),
+      dialogo.animate([{ opacity: 0 }, { opacity: 1 }], { ...opciones, pseudoElement: '::backdrop' }),
+    ];
+    // Al terminar de abrir se sueltan: la ficha queda sin transformaciones
+    if (!cerrando) {
+      const propias = zoomActual;
+      propias[0].onfinish = () => propias.forEach((a) => a.cancel());
+    }
+    return zoomActual[0];
+  }
+
+  let cerrandoFicha = false;
+  function cerrarFicha() {
+    const dialogo = $('#ficha');
+    if (cerrandoFicha || !dialogo.open) return;
+    // Si todavía se estaba abriendo, se desanda desde donde iba
+    const abriendo = zoomActual.length > 0 && zoomActual[0].playState === 'running';
+    if (abriendo) zoomActual.forEach((a) => a.reverse());
+    const zoom = abriendo ? zoomActual[0] : zoomFicha(true);
+    if (!zoom) { dialogo.close(); return; }
+    cerrandoFicha = true;
+    zoom.onfinish = () => dialogo.close();
   }
 
   function abrirFicha(obra, disparador) {
@@ -565,7 +755,11 @@
     mostrarObra(Math.max(0, listaActual.indexOf(obra)));
     dialogo.scrollTop = 0;
     document.documentElement.classList.add('ficha-abierta');
-    if (typeof dialogo.showModal === 'function') dialogo.showModal();
+    if (typeof dialogo.showModal === 'function') {
+      dialogo.showModal();
+      zoomFicha(false);
+      entrarFicha(0, 340);
+    }
     // El foco va a la X al abrir; el navegador mantiene el foco dentro del modal
     $('.ficha__cerrar', dialogo).focus({ preventScroll: true });
     track('ver_ficha_obra', { obra: obraActual.id, tipo: obraActual.tipo || '' });
@@ -576,18 +770,32 @@
     if (!dialogo) return;
 
     $$('[data-cerrar]', dialogo).forEach((b) => {
-      b.addEventListener('click', () => dialogo.close());
+      b.addEventListener('click', cerrarFicha);
     });
 
     // Clic en el fondo oscuro (fuera del contenido) cierra
     dialogo.addEventListener('click', (e) => {
-      if (e.target === dialogo) dialogo.close();
+      if (e.target === dialogo) cerrarFicha();
+    });
+    // Esc
+    dialogo.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      cerrarFicha();
     });
 
     // Al cerrar: se libera el scroll del body y el foco vuelve a la tarjeta que abrió el popup
     dialogo.addEventListener('close', () => {
+      cerrandoFicha = false;
+      zoomActual.forEach((a) => a.cancel());
+      zoomActual = [];
       document.documentElement.classList.remove('ficha-abierta');
-      if (disparadorFicha) disparadorFicha.focus();
+      // Si se navegó entre obras, el foco vuelve a la última que se vio
+      const actual = $('#grid-obras').children[indiceObra];
+      const destino = (actual && $('.obra__ver', actual)) || disparadorFicha;
+      if (destino) {
+        const r = destino.getBoundingClientRect();
+        destino.focus({ preventScroll: r.bottom > 0 && r.top < window.innerHeight });
+      }
       disparadorFicha = null;
     });
 
@@ -672,7 +880,7 @@
 
     function mostrarOk(mensaje) {
       form.hidden = true;
-      okTitulo.textContent = FORM_ENDPOINT ? 'Recibimos tu consulta.' : 'Modo demo: todavía no enviamos el correo.';
+      okTitulo.textContent = FORM_ENDPOINT ? '¡Tu consulta se envió con éxito!' : 'Modo demo: todavía no enviamos el correo.';
       okTexto.textContent = FORM_ENDPOINT
         ? 'Te respondemos a la brevedad.'
         : 'Podés seguir por WhatsApp con tus datos ya cargados.';
@@ -708,6 +916,7 @@
 
       btn.disabled = true;
       btn.textContent = 'Enviando…';
+      btn.classList.add('is-enviando');
 
       try {
         if (FORM_ENDPOINT) {
@@ -721,6 +930,8 @@
             status.textContent = json.error || MSG_ERROR_ENVIO;
             return;
           }
+        } else {
+          await new Promise((r) => setTimeout(r, 1200)); // demo: que se vea la animación de envío
         }
         track('envio_formulario', { modo: FORM_ENDPOINT ? 'real' : 'demo' });
         mostrarOk(mensaje);
@@ -728,6 +939,7 @@
         status.textContent = MSG_ERROR_ENVIO;
       } finally {
         btn.disabled = false;
+        btn.classList.remove('is-enviando');
         btn.textContent = 'Enviar consulta';
       }
     });
@@ -755,7 +967,10 @@
     const detalles = $$('.servicio details');
     if (!detalles.length || !window.matchMedia) return;
     const celular = window.matchMedia('(max-width: 599px)');
-    const ajustar = () => detalles.forEach((d, i) => { d.open = !celular.matches || i === 0; });
+    const ajustar = () => detalles.forEach((d, i) => {
+      d.open = !celular.matches || i === 0;
+      d.firstElementChild.tabIndex = celular.matches ? 0 : -1; // en escritorio no se pliegan: fuera del teclado
+    });
     ajustar();
     celular.addEventListener('change', ajustar);
   }
@@ -798,7 +1013,6 @@
     if (!edificio) return;
     const lista = edificio.querySelector('.pisos');
     const pisos = Array.from(lista.querySelectorAll('.piso'));
-    edificio.classList.add('edificio--js');
 
     const abrir = (piso, abierto) => {
       piso.classList.toggle('is-abierto', abierto);
@@ -825,7 +1039,183 @@
     io.observe(edificio.parentElement.parentElement);
   }
 
+  // Entrada de una parte con la luz (CSS .por-ver y .visto). Al terminar no queda ninguna clase
+  function entrar(el, espera) {
+    el.classList.remove('por-ver');
+    el.style.setProperty('--espera', `${espera}ms`);
+    el.classList.add('visto');
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => el.classList.remove('visto'));
+  }
+
+  // Una sola vez, con el elemento 150 ms dentro de la franja. Si la página va muy rápido (más de 1600 px/s,
+  // como al ir a otra sección desde el menú) sigue esperando: pasar de largo no lo gasta
+  function alLlegar(el, franja, hacer) {
+    let reloj;
+    const esperar = () => {
+      const y = window.scrollY;
+      // Se mide al dibujar: si el navegador se traba, la posición parece quieta sin estarlo
+      reloj = setTimeout(() => requestAnimationFrame(() => {
+        if (Math.abs(window.scrollY - y) > 240) { esperar(); return; }
+        io.disconnect();
+        hacer();
+      }), 150);
+    };
+    const io = new IntersectionObserver((vistas) => {
+      clearTimeout(reloj);
+      if (vistas.at(-1).isIntersecting) esperar();
+    }, { root: document, rootMargin: franja });
+    io.observe(el);
+  }
+
+  // Servicios: entra completa y seguida cuando la sección ocupa el centro de la pantalla.
+  // Si se pasa de largo no arranca: queda para cuando se la visite
+  function initEntradaServicios() {
+    const seccion = $('#servicios');
+    if (!seccion || reduceMotion.matches || !('IntersectionObserver' in window) || !seccion.getAnimations) return;
+    const tarjetas = $$('.servicio', seccion);
+    const partes = [$('.sec__head', seccion), $('.ejes', seccion), ...tarjetas];
+    partes.forEach((el) => el.classList.add('por-ver'));
+    alLlegar(seccion, '-45% 0px -45% 0px', () => {
+      partes.forEach((el) => entrar(el, 0));
+      // Escritorio: por filas y desde el centro, siguiendo a la luz. Más angosto: de arriba hacia abajo
+      const demora = window.innerWidth >= 1000
+        ? (i) => 700 + Math.floor(i / 3) * 260 + Math.abs((i % 3) - 1) * 130
+        : (i) => 250 + i * 70;
+      tarjetas.forEach((el, i) => el.style.setProperty('--espera', `${demora(i)}ms`));
+    });
+  }
+
+  // Servicios: una luz de fondo va pegada al mouse por detrás de las tarjetas, que no reaccionan
+  function initLuzServicios() {
+    const seccion = $('#servicios');
+    if (!seccion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const luz = $('.linterna', seccion);
+    let x = 0;
+    let y = 0;
+    let dentro = false;
+    const ubicar = () => {
+      const caja = seccion.getBoundingClientRect();
+      luz.style.transform = `translate(${x - caja.left}px, ${y - caja.top}px)`;
+    };
+    seccion.addEventListener('pointermove', (e) => {
+      ({ clientX: x, clientY: y } = e);
+      dentro = true;
+      ubicar();
+      luz.style.opacity = 1;
+    }, { passive: true });
+    seccion.addEventListener('pointerleave', () => { dentro = false; luz.style.opacity = 0; });
+    // Al desplazar la página con el mouse quieto, la luz sigue bajo el cursor
+    window.addEventListener('scroll', () => { if (dentro) ubicar(); }, { passive: true });
+  }
+
+  // Cada parte entra una sola vez al llegar a ella; las que llegan juntas, de a una.
+  // Con encadenar, cada parte trae además a la siguiente: aparece más texto por avance
+  function entrarPorPartes(partes, { paso, margen, encadenar = false }) {
+    if (!partes.length || reduceMotion.matches || !('IntersectionObserver' in window) || !partes[0].getAnimations) return;
+    partes.forEach((el) => el.classList.add('por-ver'));
+    const io = new IntersectionObserver((vistas) => {
+      let turno = 0;
+      const mostrar = (el, animar) => {
+        if (!el || !el.classList.contains('por-ver')) return;
+        io.unobserve(el);
+        if (animar) entrar(el, turno++ * paso);
+        else el.classList.remove('por-ver');
+      };
+      vistas.forEach(({ target: el, isIntersecting, boundingClientRect: caja }) => {
+        const pasada = caja.top < 0; // quedó arriba: se muestra sin animar
+        if (!isIntersecting && !pasada) return;
+        mostrar(el, !pasada);
+        if (encadenar) mostrar(partes[partes.indexOf(el) + 1], true);
+      });
+    }, { root: document, rootMargin: `0px 0px -${margen}% 0px` }); // bien adentro de la pantalla: en el borde no se llega a ver
+    partes.forEach((el) => io.observe(el));
+  }
+
+  function initDistingue() {
+    const lista = $('.distingue');
+    if (lista) entrarPorPartes([lista.previousElementSibling, ...lista.children], { paso: 140, margen: 28, encadenar: true });
+  }
+
+  // "Trabajamos para" y "Cómo trabajamos": los bloques entran de a uno cuando la persona está frente a ellos
+  function initBloques() {
+    if (reduceMotion.matches || !('IntersectionObserver' in window) || !document.body.getAnimations) return;
+    const PASO = 180;
+    let libre = 0; // si las dos secciones están a la vista, la segunda espera a la primera
+    const turno = (el) => {
+      const ahora = performance.now();
+      libre = Math.max(libre, ahora + 250); // primero el título
+      entrar(el, Math.round(libre - ahora));
+      libre += PASO;
+    };
+    ['.tarjetas', '.pasos'].map((s) => $(s)).filter(Boolean).forEach((lista) => {
+      const bloques = [...lista.children];
+      entrarPorPartes([lista.previousElementSibling], { paso: 0, margen: 28 });
+      bloques.forEach((el) => el.classList.add('por-ver'));
+      // Escritorio: todos juntos, con la sección a media pantalla. Más angosto la lista no entra entera: cada uno al llegar
+      if (window.innerWidth >= 1000) alLlegar(lista.closest('section'), '-35% 0px -48% 0px', () => bloques.forEach(turno));
+      else bloques.forEach((el) => alLlegar(el, '-12% 0px -28% 0px', () => turno(el)));
+    });
+  }
+
+  // Equipo: título, foto y organigrama. En escritorio entran juntos; en celular, cada uno al llegar
+  function initEquipo() {
+    const seccion = $('#equipo');
+    if (!seccion || reduceMotion.matches || !('IntersectionObserver' in window) || !seccion.getAnimations) return;
+    const marco = $('.marco', seccion);
+    const foto = $('img', marco);
+    const titulo = marco.parentElement;
+    const organigrama = $('.organigrama', seccion);
+    const plano = $('.equipo__plano', seccion);
+    [titulo, marco, organigrama, plano].forEach((el) => el.classList.add('por-ver'));
+    // La foto carga tarde (lazy): se espera hasta 1,5 s para no descubrir un hueco
+    const entrarFoto = (espera) => Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
+      .then(() => entrar(marco, espera));
+    // Si la escena 3D ya cargó, la entrada la hace ella
+    const entrarPuestos = (espera) => {
+      entrar(organigrama, espera);
+      organigrama.dispatchEvent(new CustomEvent('entrar', { detail: espera }));
+    };
+    if (window.innerWidth >= 1000) {
+      alLlegar(seccion, '-45% 0px -45% 0px', () => { entrar(plano, 0); entrar(titulo, 0); entrarFoto(250); entrarPuestos(700); });
+      return;
+    }
+    alLlegar(titulo, '-12% 0px -28% 0px', () => { entrar(plano, 0); entrar(titulo, 0); });
+    alLlegar(marco, '-12% 0px -35% 0px', () => entrarFoto(0));
+    alLlegar(organigrama, '-12% 0px -40% 0px', () => entrarPuestos(0));
+  }
+
+  // Contacto: datos, mapa y formulario. En escritorio entran juntos; más angosto, cada uno al llegar
+  function initContacto() {
+    const seccion = $('#contacto');
+    if (!seccion || reduceMotion.matches || !('IntersectionObserver' in window) || !seccion.getAnimations) return;
+    const partes = ['.contacto__info', '.mapa', '.form-card'].map((s) => $(s, seccion));
+    const [info, mapa, tarjeta] = partes;
+    partes.forEach((el) => el.classList.add('por-ver'));
+    // Con el teclado se puede llegar antes que la entrada: el foco nunca queda sobre algo invisible
+    seccion.addEventListener('focusin', () => partes.forEach((el) => el.classList.remove('por-ver')), { once: true });
+    const mostrar = (el, espera) => { if (el.classList.contains('por-ver')) entrar(el, espera); };
+    if (window.innerWidth >= 1000) {
+      alLlegar(seccion, '-45% 0px -45% 0px', () => { mostrar(info, 0); mostrar(tarjeta, 150); mostrar(mapa, 300); });
+      return;
+    }
+    partes.forEach((el) => alLlegar(el, '-12% 0px -28% 0px', () => mostrar(el, 0)));
+  }
+
+  // Volver arriba: oculta en la portada y, en pantallas angostas, mientras el formulario está a la vista
+  function initSubir() {
+    const boton = $('.subir');
+    if (!boton || !('IntersectionObserver' in window)) return;
+    const tapan = new Set();
+    const io = new IntersectionObserver((vistas) => {
+      vistas.forEach((v) => (v.isIntersecting ? tapan.add(v.target) : tapan.delete(v.target)));
+      boton.classList.toggle('ver', !tapan.size);
+    });
+    io.observe($('#inicio'));
+    if (window.innerWidth < 900) io.observe($('#form-consulta'));
+  }
+
   function init() {
+    initSubir();
     initRevision();
     initWhatsappLinks();
     initTelefono();
@@ -833,11 +1223,19 @@
     initCarrusel();
     initVisuales(initCifras());
     initFiltros();
+    initCursor3D($('#obras'), '#grid-obras > .obra', 9);
+    initCursor3D($('#equipo'), '.marco', 6);
     initFicha();
     initFormulario();
     initServicios();
     initTarjetas();
     initEdificio();
+    initDistingue();
+    initBloques();
+    initEquipo();
+    initContacto();
+    initEntradaServicios();
+    initLuzServicios();
     initPie();
     cargarObras();
   }

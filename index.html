@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261229">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270134">
 
   <script type="application/ld+json">
   {
@@ -54,9 +54,10 @@
   }
   </script>
 
-  <script src="assets/js/main.js?v=20261229" defer></script>
-  <link rel="stylesheet" href="assets/js/animaciones/index.css?v=20261229">
-  <script type="module" src="assets/js/animaciones/index.js?v=20261229"></script>
+  <script src="assets/js/intro.js?v=20270134"></script>
+  <script src="assets/js/main.js?v=20270134" defer></script>
+  <link rel="stylesheet" href="assets/js/animaciones/index.css?v=20270134">
+  <script type="module" src="assets/js/animaciones/index.js?v=20270134"></script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -65,7 +66,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="#inicio" aria-label="CGC Construcciones, ir al inicio">
-        <img class="logo__img" src="assets/img/logo-cgc.webp" width="900" height="1214" alt="">
+        <img class="logo__img" src="assets/img/logo-cgc-horizontal.svg" width="191" height="87" alt="">
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
@@ -74,7 +75,7 @@
       </button>
 
       <nav class="nav" id="menu" aria-label="Principal" hidden>
-        <ul data-anim-inicio="fade-down">
+        <ul>
           <li><a href="#obras" data-pintar>Obras</a></li>
           <li><a href="#empresa" data-pintar>La empresa</a></li>
           <li><a href="#servicios" data-pintar>Servicios</a></li>
@@ -91,7 +92,7 @@
     <section class="hero" id="inicio" aria-labelledby="h1-inicio">
       <div class="carousel" aria-roledescription="carrusel" aria-label="Fotos de obras">
         <div class="slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" aria-hidden="false" data-render>
-          <img class="slide__foto" src="assets/img/edificio-santiago-1.webp" width="1254" height="1254" alt="Render del proyecto Edificio Santiago: fachada">
+          <img class="slide__foto" src="assets/img/edificio-santiago-1.webp" width="1254" height="1254" alt="Render del proyecto Edificio Santiago: fachada" fetchpriority="high">
         </div>
         <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6" aria-hidden="true" data-render>
           <img class="slide__foto" src="assets/img/edificio-santiago-2.webp" width="1688" height="932" alt="Render del proyecto Edificio Santiago: detalle del ingreso" loading="lazy">
@@ -160,7 +161,7 @@
             <div class="recorrido__c"><img src="assets/img/recorrido/scania.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="recorrido__c recorrido__c--anio">2027</div>
           </div></div>
-          <p class="cifra__n" data-count="23" data-prefix="+" data-dur="3000">+23</p>
+          <p class="cifra__n" data-count="23" data-prefix="+" data-dur="4000">+23</p>
           <p class="cifra__t">Años construyendo San Juan</p>
         </div>
         <div class="cifra">
@@ -309,7 +310,7 @@
             <path pathLength="1" d="M224 212c-10 2 -15 -7 -9 -14c-3 -10 5 -16 11 -12c8 -3 14 5 10 12c5 8 -2 16 -12 14z" class="a"/>
             <path pathLength="1" d="M202 36V262M199 36h6M199 262h6M199 218h6M199 178h6M199 138h6M199 98h6M199 58h6" class="c"/>
           </svg>
-          <p class="cifra__n" data-count="21600" data-prefix="+" data-suffix=" m²" data-miles data-dur="3400">+21.600 m²</p>
+          <p class="cifra__n" data-count="21600" data-prefix="+" data-suffix=" m²" data-miles data-dur="4700">+21.600 m²</p>
           <p class="cifra__t">Construidos</p>
         </div>
       </div>
@@ -325,13 +326,13 @@
           <p class="sec__bajada">Obra privada y pública: comercios, industria, viviendas y edificios escolares. Cada obra con su ficha: tipo, ubicación y superficie.</p>
         </header>
 
-        <div class="filtros" role="group" aria-label="Filtrar obras por categoría">
-          <button class="pill" type="button" aria-pressed="true" data-filtro="todas">Todas</button>
-          <button class="pill" type="button" aria-pressed="false" data-filtro="Viviendas">Viviendas</button>
-          <button class="pill" type="button" aria-pressed="false" data-filtro="Comercial">Comercial</button>
-          <button class="pill" type="button" aria-pressed="false" data-filtro="Industrial">Industrial</button>
-          <button class="pill" type="button" aria-pressed="false" data-filtro="Edificios públicos">Edificios públicos</button>
-          <button class="pill" type="button" aria-pressed="false" data-filtro="Saneamiento e hidráulica">Saneamiento e hidráulica</button>
+        <div class="filtros" data-anim-stagger="fade-up" role="group" aria-label="Filtrar obras por categoría">
+          <button class="pill" data-pintar="fondo" type="button" aria-pressed="true" data-filtro="todas">Todas</button>
+          <button class="pill" data-pintar="fondo" type="button" aria-pressed="false" data-filtro="Viviendas">Viviendas</button>
+          <button class="pill" data-pintar="fondo" type="button" aria-pressed="false" data-filtro="Comercial">Comercial</button>
+          <button class="pill" data-pintar="fondo" type="button" aria-pressed="false" data-filtro="Industrial">Industrial</button>
+          <button class="pill" data-pintar="fondo" type="button" aria-pressed="false" data-filtro="Edificios públicos">Edificios públicos</button>
+          <button class="pill" data-pintar="fondo" type="button" aria-pressed="false" data-filtro="Saneamiento e hidráulica">Saneamiento e hidráulica</button>
         </div>
 
         <p class="obras-estado" id="obras-estado" role="status"></p>
@@ -343,7 +344,7 @@
           <p>¿Tenés un proyecto? Hablemos.</p>
           <a class="btn btn--wa" href="#contacto"
              data-wa-msg="Hola, quiero consultar por una obra."
-             data-track="click_whatsapp" data-ubicacion="banda-obras">Escribinos por WhatsApp</a>
+             data-track="click_whatsapp" data-ubicacion="banda-obras" data-pintar="fondo">Escribinos por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -421,16 +422,22 @@
           </blockquote>
         </div>
 
-        <div class="edificio">
+        <div class="edificio" data-escena="edificio" data-escena-opcional>
+          <div class="edificio__franja" aria-hidden="true">
+            <span class="edificio__techo"></span>
+            <span class="edificio__terraza"><span class="edificio__techo"></span><span class="edificio__lado"></span></span>
+            <span class="edificio__lado"></span>
+          </div>
+
           <div class="edificio__bloque edificio__bloque--mision">
-            <span class="edificio__techo" aria-hidden="true"></span>
-            <span class="edificio__terraza" aria-hidden="true"><span class="edificio__techo"></span><span class="edificio__lado"></span></span>
             <span class="edificio__lado" aria-hidden="true"></span>
             <span class="edificio__riel" aria-hidden="true"></span>
             <h3>Nuestra misión</h3>
             <p class="edificio__lead">Desarrollar y ejecutar obras civiles públicas y privadas, brindando soluciones constructivas de calidad mediante una gestión responsable, eficiente y comprometida.</p>
             <p class="edificio__detalle">Trabajamos para satisfacer las necesidades de nuestros clientes, promoviendo la seguridad, el profesionalismo y el cumplimiento de los compromisos asumidos en cada proyecto, contribuyendo al desarrollo de nuestra comunidad.</p>
           </div>
+
+          <div class="edificio__franja" aria-hidden="true"><span class="edificio__lado"></span><span class="edificio__riel"></span></div>
 
           <div class="edificio__bloque edificio__bloque--vision">
             <span class="edificio__lado" aria-hidden="true"></span>
@@ -439,6 +446,8 @@
             <p class="edificio__lead">Consolidarnos como una empresa constructora referente en la provincia de San Juan, reconocida por su trayectoria, calidad constructiva y compromiso.</p>
             <p class="edificio__detalle">Aspiramos a continuar creciendo de manera sostenida, incorporando nuevas tecnologías, fortaleciendo nuestros equipos de trabajo y ampliando nuestras capacidades para afrontar los desafíos de una industria en constante evolución, sin perder la esencia familiar que nos caracteriza.</p>
           </div>
+
+          <div class="edificio__franja" aria-hidden="true"><span class="edificio__lado"></span><span class="edificio__riel"></span></div>
 
           <div class="edificio__bloque edificio__bloque--valores">
             <span class="edificio__lado" aria-hidden="true"></span>
@@ -496,6 +505,9 @@
             </div>
             </div>
             <div class="edificio__entrada" aria-hidden="true"></div>
+            <button class="edificio__luces" type="button" aria-pressed="false" aria-label="Pausar el movimiento del edificio" title="Pausar el movimiento">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -549,7 +561,8 @@
     </section>
 
     <!-- 7. Servicios -->
-    <section class="sec sec--blanco" id="servicios" aria-labelledby="h2-servicios">
+    <section class="sec sec--negro" id="servicios" aria-labelledby="h2-servicios">
+      <div class="linterna" aria-hidden="true"></div>
       <div class="wrap">
         <header class="sec__head">
           <p class="eyebrow">Servicios</p>
@@ -557,6 +570,8 @@
           <p class="sec__bajada">Del desarrollo inmobiliario a la obra pública: proyectamos, dirigimos y ejecutamos con equipo propio.</p>
         </header>
 
+        <div class="grilla">
+        <div class="ejes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <ul class="servicios">
           <li class="servicio"><details open><summary><h3>Edificios y desarrollos inmobiliarios</h3></summary><p>Obras de mayor escala para inversores y desarrolladores.</p></details></li>
           <li class="servicio"><details open><summary><h3>Obra pública y licitaciones</h3></summary><p>Escuelas, edificios y espacios públicos, con seriedad y compromiso.</p></details></li>
@@ -568,6 +583,7 @@
           <li class="servicio"><details open><summary><h3>Obra industrial</h3></summary><p>Naves y plantas industriales bajo estrictas normas de seguridad y calidad.</p></details></li>
           <li class="servicio"><details open><summary><h3>Ampliaciones y remodelaciones</h3></summary><p>Sumamos metros y renovamos los espacios que ya tenés.</p></details></li>
         </ul>
+        </div>
 
       </div>
     </section>
@@ -618,25 +634,39 @@
 
     <!-- 9. Equipo -->
     <section class="sec sec--negro" id="equipo" aria-labelledby="h2-equipo">
+      <!-- Planta de fondo: decorativa, sin medidas -->
+      <svg class="equipo__plano" viewBox="0 0 1600 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g class="plano__ejes">
+          <path pathLength="1" d="M90 50V760M90 20a15 15 0 11-.01 0zM430 50V760M430 20a15 15 0 11-.01 0zM790 50V760M790 20a15 15 0 11-.01 0zM1160 50V760M1160 20a15 15 0 11-.01 0zM1530 50V760M1530 20a15 15 0 11-.01 0z"/>
+          <path pathLength="1" d="M60 110H1560M1575 95a15 15 0 11-.01 0zM60 400H1560M1575 385a15 15 0 11-.01 0zM60 690H1560M1575 675a15 15 0 11-.01 0z"/>
+        </g>
+        <g class="plano__muros">
+          <path class="plano__macizo" d="M84 104H1536V696H84zM96 116H424V394H96zM96 406H424V684H96zM436 116H784V394H436zM436 406H784V684H436zM796 116H1154V394H796zM796 406H1154V684H796zM1166 116H1524V394H1166zM1166 406H1524V684H1166z"/>
+          <path class="plano__muro" pathLength="1" d="M84 104H1536V696H84zM96 116H424V394H96zM436 116H784V250M784 300V394H436V116M796 116H1154V200M1154 250V394H796V116M1166 116H1524V394H1166V320M1166 270V116M96 406H300M350 406H424V684H96V406M436 406H600M660 406H784V684H436V406M796 406H960M1020 406H1154V684H796V406M1166 406H1330M1390 406H1524V684H1166V406"/>
+          <path class="plano__fino" pathLength="1" d="M784 250h-50a50 50 0 0050 50M1154 200h50a50 50 0 01-50 50M300 406v50a50 50 0 0050-50M600 406v60a60 60 0 0060-60M960 394v-60a60 60 0 0160 60M1330 406v60a60 60 0 0060-60M1180 600v84M1198 600v84M1216 600v84M1234 600v84M1252 600v84M1270 600v84M1288 600v84M1306 600v84M1324 600v84M1180 642H1318M1308 636l10 6-10 6"/>
+          <path class="plano__fino" pathLength="1" d="M90 730H1530M84 736l12-12M424 736l12-12M784 736l12-12M1154 736l12-12M1524 736l12-12M1556 110V690M1550 116l12-12M1550 406l12-12M1550 696l12-12"/>
+          <path class="plano__recorrido" pathLength="1" d="M90 110H1530V690H90z"/>
+        </g>
+      </svg>
       <div class="wrap equipo">
         <div>
           <p class="eyebrow">Nuestro equipo</p>
           <h2 id="h2-equipo" class="mt-14">Las personas detrás de cada obra.</h2>
           <div class="marco marco--mt">
-            <img src="assets/img/equipo-grupal-2026.webp" width="1561" height="1008" alt="Equipo de CGC Construcciones" loading="lazy">
+            <img src="assets/img/equipo-grupal-2026-b.webp" width="1561" height="1007" alt="Equipo de CGC Construcciones" loading="lazy">
           </div>
         </div>
-        <div class="organigrama" role="group" aria-label="Organigrama de CGC por área de trabajo">
+        <div class="organigrama" data-escena="organigrama" data-escena-opcional role="group" aria-label="Organigrama de CGC por área de trabajo">
           <div class="org__nodo org__nodo--raiz">
-            <strong>Dirección</strong>
+            <svg class="icono org__icono" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/><path pathLength="1" d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21"/></svg><strong>Dirección</strong>
             <span>Socios fundadores · Gerencia</span>
           </div>
           <ul class="org__ramas">
-            <li class="org__nodo"><strong>Representación técnica</strong><span>Representante técnico</span></li>
-            <li class="org__nodo"><strong>Oficina técnica</strong><span>Maestro mayor de obra · Arquitectura</span></li>
-            <li class="org__nodo"><strong>Administración y contaduría</strong><span>Administración · Contaduría</span></li>
-            <li class="org__nodo"><strong>Compras</strong></li>
-            <li class="org__nodo"><strong>Recursos humanos</strong></li>
+            <li class="org__nodo"><svg class="icono org__icono" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path pathLength="1" d="M14 3v5h5"/><path pathLength="1" d="M8 17c1.2-3 2.2-3 2.4-1.2s1.2 1.6 2 .2 1.4-.6 3.6.8"/></svg><strong>Representación técnica</strong><span>Representante técnico</span></li>
+            <li class="org__nodo"><svg class="icono org__icono" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4v16h16z"/><path pathLength="1" d="M8 13.7V16h2.3z"/><path pathLength="1" d="M4 8h1.6M4 12h1.6M12 20v-1.6M16 20v-1.6"/></svg><strong>Oficina técnica</strong><span>Maestro mayor de obra · Arquitectura</span></li>
+            <li class="org__nodo"><svg class="icono org__icono" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="5" y="3" width="14" height="18" rx="2"/><path pathLength="1" d="M8 7h8v3H8z"/><path pathLength="1" d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg><strong>Administración y contaduría</strong><span>Administración · Contaduría</span></li>
+            <li class="org__nodo"><svg class="icono org__icono" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path pathLength="1" d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/><path pathLength="1" d="M8 5.1l8 4.3"/></svg><strong>Compras</strong></li>
+            <li class="org__nodo"><svg class="icono org__icono" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="9" cy="8" r="3.2"/><path pathLength="1" d="M3 19.5c0-3.3 2.6-5.5 6-5.5s6 2.2 6 5.5"/><path pathLength="1" d="M15.5 5.1a3.2 3.2 0 010 5.8M17.5 14.4c2.1.7 3.5 2.6 3.5 5.1"/></svg><strong>Recursos humanos</strong></li>
           </ul>
         </div>
       </div>
@@ -645,14 +675,14 @@
     <!-- 11. Contacto -->
     <section class="sec sec--negro" id="contacto" aria-labelledby="h2-contacto">
       <div class="wrap contacto">
-        <div>
+        <div class="contacto__info">
           <p class="eyebrow">Contacto</p>
           <h2 id="h2-contacto" class="mt-14">Contanos tu proyecto.</h2>
           <p class="contacto__bajada">Recibimos consultas de obra privada y pública. El camino más rápido es WhatsApp.</p>
 
           <a class="btn btn--wa btn--xl contacto__wa" href="#contacto"
              data-wa-msg="Hola, quiero consultar por una obra."
-             data-track="click_whatsapp" data-ubicacion="contacto">Escribinos por WhatsApp</a>
+             data-track="click_whatsapp" data-ubicacion="contacto" data-pintar="fondo">Escribinos por WhatsApp</a>
 
           <ul class="contacto__datos">
             <li data-telefono hidden>
@@ -673,7 +703,8 @@
               <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
               <div>
                 <small>Dirección</small>
-                <span>Dr. Marcial Quiroga 1515, B° Parque de Mayo, Capital, San Juan</span>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Dr+Marcial+Quiroga+1515,+San+Juan,+Argentina" target="_blank" rel="noopener"
+                   data-track="click_direccion" data-ubicacion="contacto">Dr. Marcial Quiroga 1515, B° Parque de Mayo, Capital, San Juan</a>
               </div>
             </li>
           </ul>
@@ -692,23 +723,24 @@
 
         <div class="form-card">
           <h3 class="form-card__t">Dejanos tu consulta</h3>
+          <p class="form__nota" id="form-demo">Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
 
           <form class="form" id="form-consulta" novalidate>
             <div class="campo">
               <label for="f-nombre">Nombre y apellido</label>
-              <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Nombre Apellido" required aria-describedby="e-nombre">
               <p class="campo__error" id="e-nombre" aria-live="polite"></p>
             </div>
 
             <div class="campo">
               <label for="f-telefono">Teléfono o WhatsApp</label>
-              <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required aria-describedby="e-telefono">
+              <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Ej.: 264 000 0000" required aria-describedby="e-telefono">
               <p class="campo__error" id="e-telefono" aria-live="polite"></p>
             </div>
 
             <div class="campo">
               <label for="f-correo">Correo electrónico</label>
-              <input id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="e-correo">
+              <input id="f-correo" name="correo" type="email" autocomplete="email" placeholder="Ej.: nombre@example.com" aria-describedby="e-correo">
               <p class="campo__error" id="e-correo" aria-live="polite"></p>
             </div>
 
@@ -732,12 +764,33 @@
 
             <div class="campo">
               <label for="f-ubicacion">Ubicación de la obra</label>
-              <input id="f-ubicacion" name="ubicacion" type="text" placeholder="Departamento o localidad" autocomplete="off">
+              <select id="f-ubicacion" name="ubicacion">
+                <option value="">Elegí un departamento</option>
+                <option>Albardón</option>
+                <option>Angaco</option>
+                <option>Calingasta</option>
+                <option>Capital</option>
+                <option>Caucete</option>
+                <option>Chimbas</option>
+                <option>Iglesia</option>
+                <option>Jáchal</option>
+                <option>9 de Julio</option>
+                <option>Pocito</option>
+                <option>Rawson</option>
+                <option>Rivadavia</option>
+                <option>San Martín</option>
+                <option>Santa Lucía</option>
+                <option>Sarmiento</option>
+                <option>Ullum</option>
+                <option>Valle Fértil</option>
+                <option>25 de Mayo</option>
+                <option>Zonda</option>
+              </select>
             </div>
 
             <div class="campo">
-              <label for="f-mensaje">Contanos tu proyecto</label>
-              <textarea id="f-mensaje" name="mensaje" rows="5"></textarea>
+              <label for="f-mensaje">Contanos más sobre tu idea</label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" placeholder="¿Qué querés construir o mejorar? Contanos tu idea."></textarea>
             </div>
 
             <!-- Honeypot anti-spam: no completar -->
@@ -746,13 +799,13 @@
               <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <p class="form__nota" id="form-demo">Los campos marcados con * son obligatorios: nombre, teléfono y tipo de obra.</p>
             <p class="form__status" id="form-status" aria-live="polite"></p>
 
-            <button class="btn btn--acento btn--block" type="submit">Enviar consulta</button>
+            <button class="btn btn--acento btn--block" type="submit" data-pintar="fondo">Enviar consulta</button>
           </form>
 
           <div class="form-ok" id="form-ok" tabindex="-1" hidden>
+            <svg class="form-ok__tilde" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="24"/><path pathLength="1" d="M15 27l8 8 15-17"/></svg>
             <h3 id="ok-titulo">Recibimos tu consulta.</h3>
             <p id="ok-texto">Te respondemos a la brevedad.</p>
             <a class="btn btn--wa" id="ok-wa" href="#contacto"
@@ -770,7 +823,7 @@
       <div class="footer-grid">
         <div class="footer-marca">
           <div class="footer-logo">
-            <img class="logo__img" src="assets/img/logo-cgc.webp" width="900" height="1214" alt="CGC Construcciones S.R.L.">
+            <a href="#inicio" aria-label="CGC Construcciones, volver al inicio"><img class="logo__img" src="assets/img/logo-cgc-horizontal.svg" width="191" height="87" alt=""></a>
           </div>
           <p class="footer-lema">Obras civiles en toda la provincia de San Juan desde 2003.</p>
         </div>
@@ -815,6 +868,11 @@
   </footer>
 
   <!-- WhatsApp flotante -->
+  <!-- Volver arriba: aparece al pasar la portada (initSubir) -->
+  <a class="subir" href="#inicio" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
   <a class="wa-float" href="#contacto"
      data-wa-msg="Hola, quiero consultar por una obra."
      data-track="click_whatsapp" data-ubicacion="flotante" aria-label="Escribinos por WhatsApp">
