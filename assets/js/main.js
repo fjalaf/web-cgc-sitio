@@ -142,6 +142,21 @@
       if (e.target.closest('a')) abrir(false);
     });
 
+    // Mini secciones en escritorio: las abre el CSS; acá solo se cierran al elegir o con Escape
+    $$(':scope > ul > li', nav).filter((li) => $('ul', li)).forEach((li) => {
+      const cerrar = () => li.classList.add('cerrado');
+      const rearmar = () => li.classList.remove('cerrado');
+      li.addEventListener('click', cerrar);
+      li.addEventListener('pointerleave', rearmar);
+      li.addEventListener('focusin', (e) => { if (e.target.closest('li') !== li) rearmar(); });
+      li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget) && !li.matches(':hover')) rearmar(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !desktop.matches || !li.matches(':hover, :focus-within')) return;
+        cerrar();
+        if ($('ul', li).contains(document.activeElement)) $('a', li).focus();
+      });
+    });
+
     // Foco atrapado dentro del menú abierto y cierre con Escape
     document.addEventListener('keydown', (e) => {
       if (!estaAbierto() || desktop.matches) return;
@@ -324,12 +339,9 @@
 
     // Desplazamiento propio: el "smooth" del navegador es corto y no deja elegir la curva
     const centrar = () => new Promise((listo) => {
-      const alto = $('.site-header').offsetHeight;
-      const caja = bloque.getBoundingClientRect();
-      // Si no entra entera (celular), se alinea arriba
-      const margen = Math.max(16, (window.innerHeight - alto - caja.height) / 2);
+      const seccion = bloque.closest('section');
       const desde = window.scrollY;
-      const distancia = caja.top - alto - margen;
+      const distancia = seccion.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - parseFloat(getComputedStyle(seccion).scrollMarginTop);
       const duracion = Math.abs(distancia) < 2 ? 0 : Math.min(1000 + Math.abs(distancia), 1600);
       const inicio = performance.now();
       let soltado = false;
@@ -357,6 +369,22 @@
       armar();
       ocupado = false;
     });
+  }
+
+  // "CGC en números" se centra bajo el header. Va en scroll-margin para que el menú, los enlaces directos
+  // y "Reproducir animación" lleven al mismo lugar
+  function alinearCifras() {
+    const bloque = $('.cifras__grid').parentElement;
+    const seccion = bloque.closest('section');
+    const medir = () => {
+      const alto = $('.site-header').offsetHeight;
+      // Si no entra entera (celular), se alinea arriba
+      const margen = Math.max(16, (window.innerHeight - alto - bloque.offsetHeight) / 2);
+      const relleno = bloque.getBoundingClientRect().top - seccion.getBoundingClientRect().top;
+      seccion.style.scrollMarginTop = `${alto + margen - relleno - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)}px`;
+    };
+    new ResizeObserver(medir).observe(bloque);
+    window.addEventListener('resize', medir);
   }
 
   // ===== Cifras con conteo =====
@@ -470,7 +498,7 @@
     entradas.forEach((a, t) => verObras.observe(t));
   }
 
-  // Con mouse, cada tarjeta de Obras y la foto del equipo se inclinan hacia el cursor según la cercanía
+  // Con mouse, cada tarjeta de Obras se inclina hacia el cursor según la cercanía
   function initCursor3D(seccion, elementos, GIRO) {
     if (!seccion || reduceMotion.matches) return;
     const ALCANCE = 180; // px desde el borde de la tarjeta
@@ -1047,7 +1075,7 @@
     Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => el.classList.remove('visto'));
   }
 
-  // Una sola vez, con el elemento 150 ms dentro de la franja. Si la página va muy rápido (más de 1600 px/s,
+  // Una sola vez, con el elemento 150 ms dentro de la franja. Si la página va muy rápido (más de 1000 px/s,
   // como al ir a otra sección desde el menú) sigue esperando: pasar de largo no lo gasta
   function alLlegar(el, franja, hacer) {
     let reloj;
@@ -1055,7 +1083,7 @@
       const y = window.scrollY;
       // Se mide al dibujar: si el navegador se traba, la posición parece quieta sin estarlo
       reloj = setTimeout(() => requestAnimationFrame(() => {
-        if (Math.abs(window.scrollY - y) > 240) { esperar(); return; }
+        if (Math.abs(window.scrollY - y) > 150) { esperar(); return; }
         io.disconnect();
         hacer();
       }), 150);
@@ -1157,31 +1185,25 @@
     });
   }
 
-  // Equipo: título, foto y organigrama. En escritorio entran juntos; en celular, cada uno al llegar
+  // Equipo: título, foto y edificio. En escritorio entran juntos; más angosto, cada uno al llegar
   function initEquipo() {
     const seccion = $('#equipo');
     if (!seccion || reduceMotion.matches || !('IntersectionObserver' in window) || !seccion.getAnimations) return;
-    const marco = $('.marco', seccion);
+    const titulo = $('.equipo__titulo', seccion);
+    const marco = $('.equipo__foto', seccion);
     const foto = $('img', marco);
-    const titulo = marco.parentElement;
-    const organigrama = $('.organigrama', seccion);
-    const plano = $('.equipo__plano', seccion);
-    [titulo, marco, organigrama, plano].forEach((el) => el.classList.add('por-ver'));
+    const corte = $('.corte', seccion);
+    [titulo, marco, corte].forEach((el) => el.classList.add('por-ver'));
     // La foto carga tarde (lazy): se espera hasta 1,5 s para no descubrir un hueco
     const entrarFoto = (espera) => Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))])
       .then(() => entrar(marco, espera));
-    // Si la escena 3D ya cargó, la entrada la hace ella
-    const entrarPuestos = (espera) => {
-      entrar(organigrama, espera);
-      organigrama.dispatchEvent(new CustomEvent('entrar', { detail: espera }));
-    };
-    if (window.innerWidth >= 1000) {
-      alLlegar(seccion, '-45% 0px -45% 0px', () => { entrar(plano, 0); entrar(titulo, 0); entrarFoto(250); entrarPuestos(700); });
+    if (window.innerWidth >= 1200) {
+      alLlegar(seccion, '-45% 0px -45% 0px', () => { entrar(titulo, 0); entrarFoto(250); entrar(corte, 700); });
       return;
     }
-    alLlegar(titulo, '-12% 0px -28% 0px', () => { entrar(plano, 0); entrar(titulo, 0); });
+    alLlegar(titulo, '-12% 0px -28% 0px', () => entrar(titulo, 0));
     alLlegar(marco, '-12% 0px -35% 0px', () => entrarFoto(0));
-    alLlegar(organigrama, '-12% 0px -40% 0px', () => entrarPuestos(0));
+    alLlegar(corte, '-12% 0px -40% 0px', () => entrar(corte, 0));
   }
 
   // Contacto: datos, mapa y formulario. En escritorio entran juntos; más angosto, cada uno al llegar
@@ -1220,11 +1242,11 @@
     initWhatsappLinks();
     initTelefono();
     initMenu();
+    alinearCifras();
     initCarrusel();
     initVisuales(initCifras());
     initFiltros();
     initCursor3D($('#obras'), '#grid-obras > .obra', 9);
-    initCursor3D($('#equipo'), '.marco', 6);
     initFicha();
     initFormulario();
     initServicios();
