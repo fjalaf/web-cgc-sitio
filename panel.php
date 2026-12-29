@@ -92,7 +92,7 @@ function cabeza(string $titulo): void
   <link rel="icon" href="assets/marca/favicon-cgc-construcciones.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=20270147">
-  <link rel="stylesheet" href="assets/css/panel.css?v=20270147">
+  <link rel="stylesheet" href="assets/css/panel.css?v=20270148">
 </head>
 <body class="panel-pagina">
 <main class="panel">
@@ -113,9 +113,10 @@ function aviso(int $codigo, string $texto): never
     pie();
 }
 
-function numero(int $n): string
+/** null = sin datos guardados. */
+function numero(?int $n): string
 {
-    return number_format($n, 0, ',', '.');
+    return $n === null ? '–' : number_format($n, 0, ',', '.');
 }
 
 /** Información que aparece al apuntar, tocar o enfocar con el teclado el elemento que la contiene. */
@@ -203,6 +204,12 @@ function juntar(DateTimeImmutable $a, DateTimeImmutable $b): array
         $d = $fin->modify('+1 day');
     }
     return $t;
+}
+
+/** Hay visitas contadas, pero ningún otro dato de ellas: un 0 diría que no pasó nada. */
+function sin_detalle(array $t): bool
+{
+    return $t['visitas'] > 0 && !array_diff_key($t, ['visitas' => 0, 'conDetalle' => 0]);
 }
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -401,7 +408,11 @@ function descargar(string $tipo, array $per): never
     $tabla = [];
     if ($tipo === 'resumen') {
         $tabla[] = ['Desde', 'Hasta', 'Grupo', 'Dato', 'Valor', 'Unidad'];
-        foreach (filas_csv(juntar($per['a'], $per['b'])) as $fila) {
+        $t = juntar($per['a'], $per['b']);
+        foreach (filas_csv($t) as $i => $fila) {
+            if ($i && sin_detalle($t)) {
+                $fila[2] = '';
+            }
             $tabla[] = [$per['a']->format('Y-m-d'), $per['b']->format('Y-m-d'), ...$fila];
         }
     } else {
@@ -433,7 +444,7 @@ function barras(array $filas, array $ayudas, array $unidad, array $calidas = [])
     $max = max(1, ...array_values($filas));
     $total = max(1, array_sum($filas));
     foreach ($filas as $nombre => $n) {
-        $detalle = numero($n) . ' ' . $unidad[$n === 1 ? 0 : 1] . ', el ' . round($n / $total * 100) . ' % del total. ' . $ayudas[$nombre];
+        $detalle = ($n === null ? 'Sin datos. ' : numero($n) . ' ' . $unidad[$n === 1 ? 0 : 1] . ', el ' . round($n / $total * 100) . ' % del total. ') . $ayudas[$nombre];
         printf(
             '<div class="barra%s" tabindex="0"><span>%s</span><svg aria-hidden="true"><rect width="%.1F%%" height="12"/></svg><b>%s</b>%s</div>',
             in_array($nombre, $calidas, true) ? ' barra--calida' : '', e($nombre), $n / $max * 100, numero($n), ayuda($detalle)
@@ -474,10 +485,10 @@ function nivel(int $n, int $max): int
     return $n > 0 ? min(7, 1 + intdiv($n * 7, $max)) : 0;
 }
 
-function celda(int $n, int $max, int $total, string $texto, string $que): string
+function celda(?int $n, int $max, int $total, string $texto, string $que): string
 {
-    $nivel = nivel($n, $max);
-    $detalle = $n ? 'Actividad ' . mb_strtolower(NIVELES[$nivel]) . ': ' . round($n / $total * 100) . " % $que." : 'Sin actividad en este período.';
+    $nivel = nivel((int) $n, $max);
+    $detalle = $n === null ? 'Sin datos de este período.' : ($n ? 'Actividad ' . mb_strtolower(NIVELES[$nivel]) . ': ' . round($n / $total * 100) . " % $que." : 'Sin actividad en este período.');
     return "<td tabindex=\"0\"><b class=\"calor-$nivel\">" . e($texto) . '</b>' . ayuda($detalle) . '</td>';
 }
 
@@ -494,9 +505,9 @@ function rango(int $nivel, int $max, callable $formato): string
     return $a === $b ? $a : "$a a $b";
 }
 
-function duracion(int $seg): string
+function duracion(?int $seg): string
 {
-    return $seg < 60 ? "$seg s" : number_format((int) round($seg / 60), 0, ',', '.') . ' min';
+    return $seg === null ? '–' : ($seg < 60 ? "$seg s" : number_format((int) round($seg / 60), 0, ',', '.') . ' min');
 }
 
 /** Cimiento de punta a punta, con sus bases. */
@@ -613,7 +624,8 @@ if ($t === null) {
     echo '<p class="ancho aviso">No pudimos leer los datos. Probá de nuevo.</p>';
     pie();
 }
-$v = fn (string $k): int => (int) ($t[$k] ?? 0);
+$sinDetalle = sin_detalle($t);
+$v = fn (string $k): ?int => $sinDetalle ? null : (int) ($t[$k] ?? 0);
 $grupo = function (array $nombres, string $prefijo) use ($v): array {
     $filas = [];
     foreach ($nombres as $k => $nombre) {
@@ -644,7 +656,7 @@ $adelante = $flecha('M2 2l7 7-7 7');
     <a class="actualizar" href="<?= $ir() ?>"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.500 9a6.500 6.500 0 11-2-4.700M15.500 1.800v3.700h-3.700"/></svg>Actualizar</a>
   </div>
 <?php
-if (!$t['visitas'] && !$v('visitas')) {
+if (!$t['visitas']) {
     echo '<p class="ancho aviso">Todavía no hay visitas en este período.</p>';
     pie();
 }
@@ -670,7 +682,7 @@ if ($t['conDetalle'] < $visitas) {
         </div>
         <div class="visitas__grafico">
           <h2>Visitas por <?= $unidad ?></h2>
-          <?php grafico($col); ?>
+          <?php $sinDetalle && $per['unidad'] === 'hora' ? print '<p class="sin-datos">Sin datos por hora</p>' : grafico($col); ?>
         </div>
       </section>
 
@@ -694,14 +706,14 @@ barras($botones, [
           <h2>Cuánto se quedan</h2>
           <div class="quedan__columnas">
 <?php
-$tramos = tramos($t);
+$tramos = $sinDetalle ? array_fill_keys(array_keys(tramos($t)), null) : tramos($t);
 $ayudas = ['Miraron la portada y se fueron.', 'Dieron un vistazo rápido.', 'Recorrieron parte del sitio.', 'Leyeron con atención.', 'Recorrieron el sitio a fondo.'];
 $enDos = ['Menos<br>de 10 s', '10 a<br>30 s', '30 a<br>60 s', '1 a<br>3 min', 'Más de<br>3 min'];
 $maxTramo = max(1, ...array_values($tramos));
 foreach (array_values($tramos) as $i => $n) {
     $alto = max(2, (int) round($n / $maxTramo * 78));
     printf('<div tabindex="0"><b>%s</b><span>%s</span><svg height="%d" aria-hidden="true"><rect width="100%%" height="100%%" fill="url(#columna)"/></svg>%s</div>',
-        numero($n), $enDos[$i], $alto, ayuda(round($n / max(1, array_sum($tramos)) * 100) . ' % de las visitas. ' . $ayudas[$i]));
+        numero($n), $enDos[$i], $alto, ayuda(($n === null ? 'Sin datos. ' : round($n / max(1, array_sum($tramos)) * 100) . ' % de las visitas. ') . $ayudas[$i]));
 }
 ?>
           </div>
@@ -718,7 +730,7 @@ $dibujos = [
 ];
 $que = ['Teléfono' => 'Entraron desde un celular.', 'Computadora' => 'Entraron desde una computadora de escritorio o portátil.', 'Tablet' => 'Entraron desde una tablet o un iPad.'];
 foreach ($disp as $nombre => $n) {
-    printf('<div tabindex="0"><b>%s</b><span>%s</span><i>%d %%</i>%s%s</div>', numero($n), e($nombre), round($n / max(1, array_sum($disp)) * 100), $dibujos[$nombre], ayuda($que[$nombre]));
+    printf('<div tabindex="0"><b>%s</b><span>%s</span><i>%s</i>%s%s</div>', numero($n), e($nombre), $n === null ? 'Sin datos' : round($n / max(1, array_sum($disp)) * 100) . ' %', $dibujos[$nombre], ayuda($que[$nombre]));
 }
 ?>
           </div>
@@ -757,7 +769,7 @@ $icono = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5 7.500L9 
       <section class="ala calor">
         <div class="pen">
           <h2>Mapa de calor: qué partes miran más</h2>
-          <p>Las secciones, en el orden del sitio. El rojo marca el máximo del período, en <?= numero($t['conDetalle']) ?> visitas.</p>
+          <p>Las secciones, en el orden del sitio. <?= $sinDetalle ? 'Sin datos de este período.' : 'El rojo marca el máximo del período, en ' . numero($t['conDetalle']) . ' visitas.' ?></p>
         </div>
         <table>
           <thead><tr><th scope="col">Sección</th><th scope="col">Tiempo</th><th scope="col">Clics</th></tr></thead>
@@ -765,10 +777,12 @@ $icono = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5 7.500L9 
 <?php
 $segundos = $grupo(SECCIONES, 'seg');
 $clics = $grupo(SECCIONES, 'clic');
+$maxSeg = (int) max($segundos);
+$maxClic = (int) max($clics);
 foreach (SECCIONES as $nombre) {
     echo '<tr><th scope="row">' . e($nombre) . '</th>'
-        . celda($segundos[$nombre], max($segundos), max(1, array_sum($segundos)), duracion($segundos[$nombre]), 'de todo el tiempo en el sitio')
-        . celda($clics[$nombre], max($clics), max(1, array_sum($clics)), numero($clics[$nombre]), 'de todos los clics en secciones') . "</tr>\n";
+        . celda($segundos[$nombre], $maxSeg, max(1, array_sum($segundos)), duracion($segundos[$nombre]), 'de todo el tiempo en el sitio')
+        . celda($clics[$nombre], $maxClic, max(1, array_sum($clics)), numero($clics[$nombre]), 'de todos los clics en secciones') . "</tr>\n";
 }
 ?>
           </tbody>
@@ -788,7 +802,7 @@ foreach (SECCIONES as $nombre) {
 <?php
 for ($n = 7; $n >= 0; $n--) {
     printf('<tr role="row"><th role="rowheader" scope="row"><i class="calor-%d"></i>%s</th><td role="cell">%s</td><td role="cell">%s</td></tr>', $n, NIVELES[$n],
-        $n ? e(rango($n, max($segundos), 'duracion')) : '0', $n ? e(rango($n, max($clics), 'numero')) : '0');
+        $n ? e(rango($n, $maxSeg, 'duracion')) : '0', $n ? e(rango($n, $maxClic, 'numero')) : '0');
 }
 ?>
         </tbody>
