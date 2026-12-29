@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CGC Construcciones · MVP
+   CGC Construcciones · estilos del sitio
    Mobile first. Tokens en :root. Paleta tomada del logo (petróleo, azul y gris azulado).
    ========================================================================== */
 
@@ -147,10 +147,7 @@ h2 {
 .btn--wa:hover { background: var(--wa-hover); }
 .btn--outline { background: transparent; border-color: var(--blanco); color: var(--blanco); }
 .btn--outline:hover { background: var(--blanco); color: var(--negro); }
-.btn--sm { min-height: 44px; padding: 8px 16px; font-size: 15px; }
 .btn--xl { min-height: 60px; padding: 16px 28px; font-size: 18px; }
-.btn--texto { min-height: 44px; padding: 0; border: 0; background: none; color: var(--blanco); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.btn--texto:hover { color: var(--acento-hover); }
 .btn--block { width: 100%; }
 
 /* ----- Header ----- */
@@ -173,8 +170,8 @@ h2 {
   .logo::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.75) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
-    -webkit-mask: url(../img/logo-cgc-horizontal.svg) 0 0 / 100% 100% no-repeat;
-    mask: url(../img/logo-cgc-horizontal.svg) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: url(../marca/logo-cgc-construcciones.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(../marca/logo-cgc-construcciones.svg) 0 0 / 100% 100% no-repeat;
   }
   .logo:hover::after { background-position: 0 0; transition: background-position .9s ease-out; }
 }
@@ -250,7 +247,7 @@ h2 {
   }
   .nav li > ul::before {
     content: ""; position: absolute; left: 1.5px; top: calc(50% - 14.5px); width: 26px; height: 29px; rotate: 90deg;
-    background: url(../img/logo-cgc-horizontal.svg) -8.7px 0 / 89px auto no-repeat;
+    background: url(../marca/logo-cgc-construcciones.svg) -8.7px 0 / 89px auto no-repeat;
     -webkit-mask: linear-gradient(#000 62%, rgba(0, 0, 0, .12));
     mask: linear-gradient(#000 62%, rgba(0, 0, 0, .12));
   }
@@ -304,7 +301,7 @@ h2 {
 
 .hero__inner {
   position: relative; z-index: 2;
-  padding-top: 96px; padding-bottom: 104px;
+  padding-top: 96px; padding-bottom: 96px; /* abajo: deja libre el WhatsApp flotante */
 }
 .hero h1 {
   margin-top: 16px;
@@ -327,32 +324,16 @@ h2 {
   .nav a { font-size: 17px; }
   /* Header blanco sólido (como mobile): la portada empieza debajo y completa la pantalla */
   .hero { min-height: 100svh; align-items: center; }
-  .hero__inner { padding-top: 48px; padding-bottom: 48px; }
+  .hero__inner { padding-top: 48px; padding-bottom: 72px; }
   .hero h1 { font-size: clamp(56px, 6.2vw, 96px); }
 }
 
-.carousel__ctrl {
-  position: absolute; z-index: 3; left: 0; right: 0; bottom: 24px;
-  display: flex; align-items: center; gap: 16px;
-}
-.car-btn {
-  width: 48px; height: 48px;
-  display: grid; place-items: center;
-  background: rgba(3,34,46,.55);
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: var(--radio-boton);
-  color: var(--blanco);
-  cursor: pointer;
-}
-.car-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.car-count { font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--blanco); }
-/* Mobile: portada compacta; el espacio inferior deja libre la barra fija de contacto */
 @media (max-width: 899px) {
   :root { --header-h: 96px; }
   .logo__img { height: 80px; }
   .menu-toggle { border-color: transparent; }
   .hero { min-height: 100svh; }
-  .hero__inner { display: flex; flex-direction: column; align-self: stretch; padding-top: 56px; padding-bottom: 56px; }
+  .hero__inner { display: flex; flex-direction: column; align-self: stretch; padding-top: 56px; }
   .hero .eyebrow { font-size: 12px; letter-spacing: .14em; }
   .hero .eyebrow::before { display: none; }
   .hero h1 { font-size: clamp(34px, 10vw, 44px); line-height: 1; }
@@ -398,35 +379,12 @@ h2 {
 @keyframes intro-caer { from { opacity: 0; transform: translateY(-12px); } }
 @keyframes intro-subir { from { opacity: 0; transform: translateY(16px); } }
 
-/* ----- Placeholder de imagen (plano técnico) ----- */
-.ph {
-  position: relative;
-  width: 100%; height: 100%;
-  overflow: hidden;
-  background-color: #0F3443;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.ph__label {
-  position: absolute; left: 16px; bottom: 14px;
-  padding: 4px 8px;
-  border-radius: 2px;
-  background: rgba(3,34,46,.7);
-  font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
-  color: var(--texto-suave-osc);
-}
-.ph--hero .ph__label { top: 16px; bottom: auto; }
-html:not([data-revision]) .ph--hero .ph__label { display: none; }
-
 /* ----- Cifras ----- */
 .cifras__grid {
   display: grid; grid-template-columns: repeat(2, 1fr);
   gap: 48px 24px;
 }
 .cifra { display: grid; align-content: start; justify-items: center; gap: 12px; text-align: center; }
-.cifra .icono { color: var(--acento-fuerte); }
 .cifra__n {
   font-size: clamp(36px, 3.6vw, 52px);
   font-weight: 800; line-height: 1; letter-spacing: -0.02em;
@@ -1287,7 +1245,6 @@ html.ficha-abierta { overflow: hidden; scrollbar-gutter: stable; }
   .paso.visto::before { animation: trazo .6s ease-in-out calc(var(--espera) + .3s) backwards; }
 }
 @keyframes trazo { from { transform: scaleX(0); } }
-.nota { margin-top: 24px; font-size: 15px; font-style: italic; color: var(--texto-suave); }
 
 /* ----- Equipo -----
    Foto grupal y corte de edificio que es el organigrama: Dirección arriba, las cinco áreas en los pisos de abajo.
@@ -1442,10 +1399,9 @@ html.ficha-abierta { overflow: hidden; scrollbar-gutter: stable; }
   text-transform: uppercase; letter-spacing: .14em;
   color: var(--texto-suave-osc);
 }
-.contacto__datos a, .contacto__datos span { color: var(--blanco); font-size: 18px; line-height: 1.4; text-decoration: none; }
+.contacto__datos a { color: var(--blanco); font-size: 18px; line-height: 1.4; text-decoration: none; }
 /* Enlaces con área táctil de 44 px sin mover el texto: el padding se compensa con márgenes negativos */
 .contacto__datos a { display: inline-block; margin: -4px 0 -8px; padding: 8px 0; }
-.contacto__datos span { display: block; margin-top: 4px; }
 .contacto__datos a:hover { text-decoration: underline; }
 /* Mapa: se tiñe para que combine con el fondo oscuro del sitio */
 .mapa {
@@ -1706,21 +1662,6 @@ label[for="f-nombre"]::after, label[for="f-telefono"]::after, label[for="f-tipo"
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ----- Versión para el cliente / modo revisión -----
-   Por defecto se ocultan los pendientes y el material interno (.solo-revision, etiquetas de
-   placeholders, campos sin dato). Con ?revision en la URL se muestra todo. */
-html:not([data-revision]) .solo-revision { display: none !important; }
-html:not([data-revision]) .ph__label { display: none; }
-html:not([data-revision]) .hero__inner { padding-bottom: 72px; }
-.badge-revision {
-  position: fixed; left: 12px; top: 84px; z-index: 70;
-  padding: 6px 10px; border-radius: 4px;
-  background: var(--acento-fuerte); color: var(--blanco);
-  font-size: 12px; font-weight: 700; letter-spacing: .04em;
-  pointer-events: none;
-}
-@media (max-width: 899px) { html:not([data-revision]) .hero__inner { padding-bottom: 96px; } } /* deja libre el WhatsApp flotante */
-
 /* ----- Mobile compacto (celulares) -----
    Texto y títulos más chicos, obras en lista compacta de una columna (toda la tarjeta abre la ficha)
    y listas más densas. */
@@ -1849,7 +1790,6 @@ html:not([data-revision]) .hero__inner { padding-bottom: 72px; }
   .paso__n { grid-row: 1 / span 2; padding-top: 3px; }
   .paso h3 { margin-top: 0; font-size: 18px; }
   .paso p { margin-top: 0; font-size: 14.5px; line-height: 1.45; }
-  .nota { margin-top: 16px; }
 }
 
 /* ----- Política de privacidad (página aparte) ----- */
@@ -1860,7 +1800,6 @@ html:not([data-revision]) .hero__inner { padding-bottom: 72px; }
 .legal h2 { margin-top: 32px; font-size: 22px; line-height: 1.2; }
 .legal p { margin-top: 12px; color: var(--texto-suave); }
 .legal p a { color: var(--acento-fuerte); }
-.legal__nota p { color: var(--texto); }
 .legal .legal__fecha { margin-top: 32px; font-size: 14px; }
 /* Escritorio: política en una pantalla, con el estilo de "Por qué elegirnos".
    Tres bloques separados: título, cuerpo y última actualización */
@@ -1873,15 +1812,13 @@ html:not([data-revision]) .hero__inner { padding-bottom: 72px; }
   .legal h2:first-of-type { margin-top: 0; }
   .legal p { margin-top: 4px; padding-left: 38px; font-size: 17px; line-height: 1.4; }
   .legal__n { flex: 0 0 28px; margin: 0; font-family: var(--fuente); font-size: 26px; font-weight: 800; line-height: 1; color: var(--acento-fuerte); }
-  .legal__nota { margin-top: 8px; }
-  .legal__nota p, .legal .legal__fecha { padding-left: 0; }
+  .legal .legal__fecha { padding-left: 0; }
   .legal .legal__fecha { margin-top: 20px; font-size: 14px; }
 }
 /* Pie sin WhatsApp flotante: no hace falta el espacio extra de abajo */
 /* En ventanas angostas la barra legal deja libres los botones flotantes */
 @media (min-width: 900px) and (max-width: 1399px) { .site-footer .footer-legal { padding-inline: 72px; } }
 @media (min-width: 900px) { .site-footer .footer-legal { margin-top: 20px; padding-top: 14px; } }
-.site-footer.site-footer--simple { padding: 40px 0; }
 
 /* Celulares angostos (360 px): la barra inferior se ajusta para que WhatsApp siga en una sola línea */
 @media (max-width: 379px) {

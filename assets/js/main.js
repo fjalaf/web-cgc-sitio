@@ -1,6 +1,5 @@
 /* ==========================================================================
-   CGC Construcciones · MVP
-   Vanilla JS, sin dependencias.
+   CGC Construcciones · comportamiento del sitio (JS sin dependencias)
    ========================================================================== */
 (() => {
   'use strict';
@@ -17,18 +16,7 @@
   const HORARIO = '';
   const REDES = [];
 
-  const PLACEHOLDERS = {
-    anio: '[Año]',
-    ubicacion: '[Ubicación]',
-    superficie_m2: '[m²]',
-    plazo: '[Plazo]',
-    categoria: '[A confirmar]',
-  };
-  const PLACEHOLDER_GENERICO = '[A confirmar]';
   const MSG_ERROR_ENVIO = 'No pudimos enviar tu consulta. Probá de nuevo o escribinos por WhatsApp.';
-
-  // Modo revisión (?revision): muestra los datos pendientes. Sin eso, la versión para el cliente los oculta.
-  const REVISION = document.documentElement.hasAttribute('data-revision');
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 900px)');
@@ -37,7 +25,7 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const formatoM2 = (n) => `${Math.round(n).toLocaleString('es-AR')} m²`;
+  const formatoM2 = (n) => (n == null ? '' : `${Math.round(n).toLocaleString('es-AR')} m²`); // null = dato que falta
 
   function crear(tag, clase, texto) {
     const n = document.createElement(tag);
@@ -59,15 +47,6 @@
     return { evento, params };
   }
 
-  function valorOPlaceholder(valor, placeholder) {
-    if (valor === null || valor === undefined || valor === '') return REVISION ? placeholder : '';
-    return String(valor);
-  }
-
-  function phDe(campo) {
-    return PLACEHOLDERS[campo] || PLACEHOLDER_GENERICO;
-  }
-
   function imgFoto(src, alt) {
     const img = crear('img');
     img.src = src;
@@ -77,20 +56,6 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     return img;
-  }
-
-  function placeholderFoto(etiqueta) {
-    const div = crear('div', 'ph');
-    div.setAttribute('role', 'img');
-    div.setAttribute('aria-label', etiqueta);
-    div.appendChild(crear('span', 'ph__label', etiqueta));
-    return div;
-  }
-
-  function fotoDe(obra, etiqueta) {
-    return obra.fotos && obra.fotos.length
-      ? imgFoto(obra.fotos[0], etiqueta)
-      : placeholderFoto(etiqueta);
   }
 
   // ===== WhatsApp =====
@@ -197,7 +162,6 @@
     if (!car) return;
 
     const slides = $$('.slide', car);
-    const contador = $('#car-n');
     const INTERVALO = 5000;
     const TRAS_ENTRADA = 3500; // se suma a la entrada: la primera foto dura un poco más
     let actual = 0;
@@ -209,7 +173,6 @@
         s.classList.toggle('is-active', k === actual);
         s.setAttribute('aria-hidden', String(k !== actual));
       });
-      if (contador) contador.textContent = String(actual + 1);
     }
 
     function detener() {
@@ -224,10 +187,6 @@
       if (hero.matches(':focus-within')) return;
       timer = setTimeout(() => { mostrar(actual + 1); iniciar(); }, primera);
     }
-
-    $$('[data-car]', hero).forEach((b) => {
-      b.addEventListener('click', () => mostrar(actual + Number(b.dataset.car)));
-    });
 
     // Sin pausa con el mouse: la portada ocupa toda la pantalla y quedaría siempre detenida
     hero.addEventListener('focusin', detener);
@@ -447,21 +406,15 @@
     const art = crear('article', 'obra');
 
     const foto = crear('div', 'obra__foto');
-    foto.appendChild(fotoDe(obra, `Foto · ${obra.nombre}`));
+    foto.appendChild(imgFoto(obra.fotos[0], `Foto · ${obra.nombre}`));
 
     const cuerpo = crear('div', 'obra__cuerpo');
-    const catTxt = valorOPlaceholder(obra.categoria, PLACEHOLDERS.categoria);
-    const cat = crear('p', 'obra__cat', catTxt);
-    if (obra.tipo) cat.appendChild(crear('span', 'obra__tipo', catTxt ? ` · ${obra.tipo}` : obra.tipo));
+    const cat = crear('p', 'obra__cat', obra.categoria || '');
+    if (obra.tipo) cat.appendChild(crear('span', 'obra__tipo', obra.categoria ? ` · ${obra.tipo}` : obra.tipo));
     cuerpo.appendChild(cat);
     cuerpo.appendChild(crear('h3', 'obra__nombre', obra.nombre));
 
-    const anio = valorOPlaceholder(obra.anio, PLACEHOLDERS.anio);
-    const ubicacion = valorOPlaceholder(obra.ubicacion, PLACEHOLDERS.ubicacion);
-    const sup = obra.superficie_m2 === null || obra.superficie_m2 === undefined
-      ? (REVISION ? PLACEHOLDERS.superficie_m2 : '')
-      : formatoM2(obra.superficie_m2);
-    const datos = [anio, ubicacion, sup].filter(Boolean).join(' · ');
+    const datos = [obra.anio, obra.ubicacion, formatoM2(obra.superficie_m2)].filter(Boolean).join(' · ');
     if (datos) cuerpo.appendChild(crear('p', 'obra__ficha', datos));
 
     const btn = crear('button', 'obra__ver', 'Ver ficha →');
@@ -569,7 +522,7 @@
     try {
       const r = await fetch('data/obras.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      obras = (await r.json()).filter((o) => o.visible !== false && (REVISION || (o.fotos && o.fotos.length)));
+      obras = (await r.json()).filter((o) => o.visible !== false && o.fotos && o.fotos.length);
       ocultarFiltrosVacios();
       render();
     } catch (err) {
@@ -673,23 +626,18 @@
     const obra = listaActual[i];
     obraActual = obra;
     const n = listaActual.length;
-    const fotos = obra.fotos || [];
+    const fotos = obra.fotos;
 
-    const tipo = valorOPlaceholder(obra.tipo, PLACEHOLDER_GENERICO);
-    const categoria = valorOPlaceholder(obra.categoria, PLACEHOLDERS.categoria);
-    $('#ficha-cat').textContent = [categoria, tipo].filter(Boolean).join(' · ');
+    $('#ficha-cat').textContent = [obra.categoria, obra.tipo].filter(Boolean).join(' · ');
     $('#ficha-titulo').textContent = obra.nombre;
 
-    const sup = obra.superficie_m2 === null || obra.superficie_m2 === undefined
-      ? (REVISION ? PLACEHOLDERS.superficie_m2 : '')
-      : formatoM2(obra.superficie_m2);
-    $('#ficha-superficie').textContent = sup;
-    $('#ficha-plazo').textContent = valorOPlaceholder(obra.plazo, PLACEHOLDERS.plazo);
+    $('#ficha-superficie').textContent = formatoM2(obra.superficie_m2);
+    $('#ficha-plazo').textContent = obra.plazo || '';
 
     const campos = [
-      ['Año', valorOPlaceholder(obra.anio, PLACEHOLDERS.anio)],
-      ['Ubicación', valorOPlaceholder(obra.ubicacion, PLACEHOLDERS.ubicacion)],
-      ['Destino', valorOPlaceholder(obra.destino, PLACEHOLDER_GENERICO)],
+      ['Año', obra.anio],
+      ['Ubicación', obra.ubicacion],
+      ['Destino', obra.destino],
     ];
     $('#ficha-dl').replaceChildren(
       ...campos.filter(([, v]) => v).flatMap(([k, v]) => [crear('dt', '', k), crear('dd', '', v)])
@@ -716,11 +664,7 @@
     $('#ficha-foto-sig').hidden = !hayVarias;
     mini.hidden = !hayVarias;
 
-    if (fotos.length) {
-      mostrarFoto(0, dir);
-    } else {
-      $('#ficha-foto').replaceChildren(placeholderFoto(`Foto · ${obra.nombre}`));
-    }
+    mostrarFoto(0, dir);
 
     $$('.js-pos', $('#ficha')).forEach((e) => { e.textContent = `${i + 1} de ${n}`; });
   }
@@ -974,11 +918,6 @@
   }
 
   // ===== Init =====
-  function initRevision() {
-    if (!REVISION) return;
-    document.body.appendChild(crear('p', 'badge-revision', 'Modo revisión: se ven los pendientes'));
-  }
-
   // Trabajamos para: tarjetas de rubros. Editar solo esta lista (en el orden de presentación).
   // La última tarjeta ocupa todo el ancho en celular.
   const RUBROS = ['Empresas y comercios', 'Arquitectos y estudios', 'Familias', 'Organismos públicos', 'Inversores y desarrolladores'];
@@ -1238,7 +1177,6 @@
 
   function init() {
     initSubir();
-    initRevision();
     initWhatsappLinks();
     initTelefono();
     initMenu();
