@@ -131,7 +131,32 @@ function ayuda(string $texto): string
 function mes(string $ym): array
 {
     static $leidos = [];
-    return $leidos[$ym] ??= leer_mes($ym);
+    return $leidos[$ym] ??= completar_dia(leer_mes($ym));
+}
+
+/**
+ * La primera versión sumaba el detalle solo al mes. Si a un único día le faltan visitas con detalle,
+ * lo que el mes tiene de más es de ese día. La hora no se guardó y no se puede deducir.
+ */
+function completar_dia(array $mes): array
+{
+    $dias = $mes['dias'] ?? [];
+    $faltan = [];
+    foreach ($mes as $k => $n) {
+        if (str_starts_with((string) $k, 'dia.') && $n > ($dias[substr($k, 4)]['visitas'] ?? 0)) {
+            $faltan[] = substr($k, 4);
+        }
+    }
+    if (count($faltan) !== 1) {
+        return $mes;
+    }
+    foreach ($mes as $k => $n) {
+        $resto = is_int($n) && !str_starts_with((string) $k, 'dia.') ? $n - array_sum(array_column($dias, $k)) : 0;
+        if ($resto > 0) {
+            $mes['dias'][$faltan[0]][$k] = ($dias[$faltan[0]][$k] ?? 0) + $resto;
+        }
+    }
+    return $mes;
 }
 
 /** Primer día con visitas, o null si todavía no hay ninguna. */
@@ -665,6 +690,8 @@ $contactos = $v('contacto');
 $unidad = ['hora' => 'hora', 'dia' => 'día', 'mes' => 'mes'][$per['unidad']];
 if ($t['conDetalle'] < $visitas) {
     echo '<p class="ancho nota-detalle">De ' . numero($visitas - $t['conDetalle']) . ' visitas de este período solo sabemos la cantidad: son anteriores a que se guardara el detalle de cada día.</p>';
+} elseif ($per['unidad'] === 'hora' && ($sinHora = $visitas - array_sum(array_column($col, 1))) > 0) {
+    echo '<p class="ancho nota-detalle">' . ($sinHora === 1 ? 'De 1 visita no sabemos la hora: es anterior' : 'De ' . numero($sinHora) . ' visitas no sabemos la hora: son anteriores') . ' a que se guardara.</p>';
 }
 ?>
   <svg class="defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="columna" x2="0" y2="1"><stop offset="0" stop-color="#6CC1EA"/><stop offset="1" stop-color="#2787BD"/></linearGradient></defs></svg>
@@ -682,7 +709,7 @@ if ($t['conDetalle'] < $visitas) {
         </div>
         <div class="visitas__grafico">
           <h2>Visitas por <?= $unidad ?></h2>
-          <?php $sinDetalle && $per['unidad'] === 'hora' ? print '<p class="sin-datos">Sin datos por hora</p>' : grafico($col); ?>
+          <?php $per['unidad'] === 'hora' && !array_sum(array_column($col, 1)) ? print '<p class="sin-datos">Sin datos por hora</p>' : grafico($col); ?>
         </div>
       </section>
 
