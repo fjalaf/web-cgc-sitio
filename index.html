@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20270139">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270145">
 
   <script type="application/ld+json">
   {
@@ -55,10 +55,10 @@
   }
   </script>
 
-  <script src="assets/js/intro.js?v=20270139"></script>
-  <script src="assets/js/main.js?v=20270139" defer></script>
-  <link rel="stylesheet" href="assets/js/animaciones/index.css?v=20270139">
-  <script type="module" src="assets/js/animaciones/index.js?v=20270139"></script>
+  <script src="assets/js/intro.js?v=20270145"></script>
+  <script src="assets/js/main.js?v=20270145" defer></script>
+  <link rel="stylesheet" href="assets/js/animaciones/index.css?v=20270145">
+  <script type="module" src="assets/js/animaciones/index.js?v=20270145"></script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -92,7 +92,11 @@
               <li><a href="#trabajamos-para" data-pintar>Cómo trabajamos</a></li>
             </ul>
           </li>
-          <li><a href="#equipo" data-pintar>Equipo</a></li>
+          <li><a href="#equipo" data-pintar>Equipo</a>
+            <ul>
+              <li><a href="#flota" data-pintar>Nuestra flota</a></li>
+            </ul>
+          </li>
           <li><a href="#contacto" data-pintar>Contacto</a></li>
         </ul>
       </nav>
@@ -649,92 +653,132 @@
 
         <!-- Corte del edificio = organigrama. Cada área es un ambiente; muros, losas y luz los hace el CSS (.corte, .sala) -->
         <div class="corte" role="group" aria-label="Organigrama de CGC por área de trabajo">
+          <!-- Luz, sombras y materiales que comparten los ambientes -->
+          <svg class="corte__defs" width="0" height="0" aria-hidden="true"><defs>
+            <linearGradient id="eq-madera" x2="0" y2="1"><stop offset="0" stop-color="#C9A47C"/><stop offset="1" stop-color="#94714F"/></linearGradient><linearGradient id="eq-tapa" x2="0" y2="1"><stop offset="0" stop-color="#E6C8A0"/><stop offset="1" stop-color="#B9946C"/></linearGradient><linearGradient id="eq-carton" x2="0" y2="1"><stop offset="0" stop-color="#D6BC92"/><stop offset="1" stop-color="#A98A60"/></linearGradient>
+            <linearGradient id="eq-azul" x2="0" y2="1"><stop offset="0" stop-color="#1E8CCB"/><stop offset="1" stop-color="#04557F"/></linearGradient><linearGradient id="eq-celeste" x2="0" y2="1"><stop offset="0" stop-color="#62BEEB"/><stop offset="1" stop-color="#2787BD"/></linearGradient><linearGradient id="eq-respaldo" x2="0" y2="1"><stop offset="0" stop-color="#4A9FCD"/><stop offset="1" stop-color="#1F6A96"/></linearGradient>
+            <linearGradient id="eq-petroleo" x2="0" y2="1"><stop offset="0" stop-color="#1B5E7B"/><stop offset="1" stop-color="#07303F"/></linearGradient><linearGradient id="eq-metal" x2="0" y2="1"><stop offset="0" stop-color="#24414E"/><stop offset="1" stop-color="#03181F"/></linearGradient><linearGradient id="eq-cajon" x2="0" y2="1"><stop offset="0" stop-color="#2A7B9D"/><stop offset="1" stop-color="#12506B"/></linearGradient>
+            <linearGradient id="eq-papel" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EBDFCB"/></linearGradient><linearGradient id="eq-hoja" x2="0" y2="1"><stop offset="0" stop-color="#4C9C7D"/><stop offset="1" stop-color="#23614F"/></linearGradient><linearGradient id="eq-maceta" ><stop offset="0" stop-color="#0B3A4C"/><stop offset="0.35" stop-color="#2B7391"/><stop offset="1" stop-color="#062A38"/></linearGradient>
+            <linearGradient id="eq-cielo" x2="0" y2="1"><stop offset="0" stop-color="#5E9FCB"/><stop offset="0.6" stop-color="#B5D3E2"/><stop offset="1" stop-color="#FBD9AE"/></linearGradient><linearGradient id="eq-bajo" x2="0" y2="1"><stop offset="0" stop-color="#2B1A08" stop-opacity="0.34"/><stop offset="1" stop-color="#2B1A08" stop-opacity="0"/></linearGradient><linearGradient id="eq-haz" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D2" stop-opacity="0.95"/><stop offset="1" stop-color="#FFE3A8" stop-opacity="0.12"/></linearGradient>
+            <linearGradient id="eq-tramo" x2="0" y2="1"><stop offset="0" stop-color="#4C8DA9"/><stop offset="1" stop-color="#2A6783"/></linearGradient><linearGradient id="eq-tramo-fondo" x2="0" y2="1"><stop offset="0" stop-color="#27607A"/><stop offset="1" stop-color="#184A60"/></linearGradient><radialGradient id="eq-puerta"><stop offset="0" stop-color="#FFB56B" stop-opacity=".5"/><stop offset="1" stop-color="#FF9A4A" stop-opacity="0"/></radialGradient>
+            <radialGradient id="eq-apoyo"><stop offset="0" stop-color="#2B1A08" stop-opacity="0.5"/><stop offset="0.55" stop-color="#2B1A08" stop-opacity="0.26"/><stop offset="1" stop-color="#2B1A08" stop-opacity="0"/></radialGradient><radialGradient id="eq-neon"><stop offset="0" stop-color="#5FC0F0" stop-opacity=".55"/><stop offset=".5" stop-color="#3FA9E0" stop-opacity=".2"/><stop offset="1" stop-color="#3FA9E0" stop-opacity="0"/></radialGradient><radialGradient id="eq-halo"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFDFA0" stop-opacity="0.5"/><stop offset="1" stop-color="#FFB765" stop-opacity="0"/></radialGradient>
+          </defs></svg>
           <span class="corte__casilla" aria-hidden="true"></span>
           <span class="corte__techo" aria-hidden="true"></span>
           <div class="corte__cuerpo">
             <div class="sala sala--direccion">
+              <svg class="sala__luz" viewBox="0 0 618 196" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+                <g class="solo-amplio"><ellipse cx="282" cy="62" rx="62" ry="50" fill="url(#eq-halo)"/><ellipse cx="374" cy="62" rx="62" ry="50" fill="url(#eq-halo)"/><path fill="url(#eq-haz)" d="M269 58H295L340 133H224zM361 58H387L432 133H316z" opacity=".55"/><path fill="url(#eq-haz)" d="M271 58H293L318 133H246zM363 58H385L410 133H338z" opacity=".6"/></g>
+              </svg>
               <svg viewBox="0 0 618 196" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
                 <g class="solo-amplio">
-                  <path fill="#FFF6E2" opacity=".75" d="M268 58H296L336 174H228zM360 58H388L428 174H320z"/>
-                  <path fill="#0B4560" d="M281 10h2v34h-2zM373 10h2v34h-2zM268 58a14 14 0 0128 0zM360 58a14 14 0 0128 0z"/>
-                  <path fill="#0573AE" d="M170 110a3 3 0 016 0v38h30a3 3 0 010 7h-14v25h12v4h-28v-4h12v-25h-18z"/>
-                  <path fill="#A98C62" d="M36 142H142V182H36z"/><path fill="#8A7049" d="M36 142H142V146H36zM88 150h2v28h-2zM40 182h5v4h-5zM133 182h5v4h-5zM82 162h3v6h-3zM93 162h3v6h-3z"/>
-                  <path fill="#0573AE" d="M46 118h7v24h-7zM62 114h7v28h-7z"/><path fill="#FFFFFF" d="M54 121h7v21h-7z"/><path fill="#0B4560" d="M112 128h16l-3 14h-10z"/><path fill="none" stroke="#2E7F70" stroke-width="3" stroke-linecap="round" d="M120 128V112M120 124l-8-11M120 124l8-10"/>
+                  <g fill="url(#eq-apoyo)"><ellipse cx="89" cy="184" rx="66" ry="8"/><ellipse cx="186" cy="184" rx="28" ry="6"/></g>
+                  <path fill="url(#eq-metal)" d="M281 10h2v34h-2zM373 10h2v34h-2zM268 58a14 14 0 0128 0zM360 58a14 14 0 0128 0z"/><path fill="none" stroke="#7FA9BC" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M272 53a10 10 0 016-6M364 53a10 10 0 016-6"/>
+                  <path fill="url(#eq-azul)" d="M170 110a3 3 0 016 0v38h30a3 3 0 010 7h-14v25h12v4h-28v-4h12v-25h-18z"/><path fill="#6CC1EA" d="M176 148h29v1.5h-29zM170.500 110a2 2 0 012-2v38h-2z"/>
+                  <path fill="url(#eq-madera)" d="M36 144H142V182H36z"/><path fill="url(#eq-tapa)" d="M34 140H144V145H34z"/><path fill="url(#eq-bajo)" d="M36 145H142V153H36z"/><path fill="#5E432A" d="M88.500 147h1v33h-1zM40 182h5v4h-5zM133 182h5v4h-5z"/><path fill="#F0D3A6" d="M82 162h2.5v7h-2.5zM93 162h2.5v7h-2.5z"/><path fill="none" stroke="#7D5D3E" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" d="M42 156H82M46 164H76M42 173H82M96 157H136M100 166H132M96 174H136" opacity=".5"/>
+                  <path fill="url(#eq-azul)" d="M46 118h7v22h-7zM62 114h7v26h-7z"/><path fill="url(#eq-papel)" d="M54 121h7v19h-7z"/><path fill="#CFE6F1" d="M47.500 122h4v2h-4zM63.5 118h4v2h-4z"/><path fill="none" stroke="#23614F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M120 128V112"/><path fill="none" stroke="#4C9C7D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M120 124l-8-11M120 124l8-10M120 118l-4-9M120 118l4-9"/><path fill="url(#eq-maceta)" d="M112 128h16l-3 12h-10z"/><path fill="#3B86A5" d="M111 126.5h18v3h-18z"/>
                 </g>
-                <g class="sala__ventana">
-                  <path fill="#D3EDF9" d="M446 30H586V120H446z"/><path fill="#9CC8DC" d="M446 98L470 76 488 86 512 58 538 82 554 70 586 94V120H446z"/><path fill="#4C90B1" d="M446 110L482 94 522 108 560 95 586 106V120H446z"/>
-                  <path fill="none" stroke="#0B4560" stroke-width="4" d="M446 30H586V120H446zM516 30V120"/><path fill="#0B4560" d="M440 120H592V125H440z"/>
+                <g class="sala__ventana"><path fill="url(#eq-cielo)" d="M446 30H586V120H446z"/><path fill="#9DBBCB" d="M446 98L470 76 488 86 512 58 538 82 554 70 586 94V120H446z"/><path fill="#C9DCE4" d="M512 58L538 82 526 79 514 70 503 78 494 79z"/><path fill="#4F839F" d="M446 110L482 94 522 108 560 95 586 106V120H446z"/><path fill="#FFFFFF" d="M462 30H482L446 78V52zM534 30H566L518 112V60z" opacity=".22"/><path fill="url(#eq-bajo)" d="M446 32H586V42H446z"/><path fill="none" stroke="#0B4560" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M446 30H586V120H446zM516 30V120"/><path fill="none" stroke="#5E9DB9" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" d="M444.5 28.500H587.500"/><path fill="url(#eq-petroleo)" d="M440 120H592V126H440z"/><path fill="#5E9DB9" d="M440 119.500H592V121H440z"/></g>
+                <g class="sala__mesa">
+                  <g fill="url(#eq-apoyo)"><ellipse cx="330" cy="184" rx="132" ry="8"/><ellipse cx="470" cy="184" rx="28" ry="6"/></g><path fill="url(#eq-respaldo)" d="M230 114a5 5 0 015-5h22a5 5 0 015 5v24h-32zM400 114a5 5 0 015-5h22a5 5 0 015 5v24h-32z"/><path fill="url(#eq-bajo)" d="M230 143H262V150H230zM400 143H432V150H400z"/>
+                  <path fill="url(#eq-azul)" d="M492 110a3 3 0 00-6 0v38h-30a3 3 0 000 7h14v25h-12v4h28v-4h-12v-25h18z"/><path fill="#6CC1EA" d="M457 148h29v1.5h-29z"/>
+                  <path fill="url(#eq-metal)" d="M234 142h6v42h-6zM422 142h6v42h-6z"/><path fill="url(#eq-madera)" d="M212 137H450V144H212z"/><path fill="url(#eq-tapa)" d="M217 133H445L450 137.500H212z"/><path fill="url(#eq-bajo)" d="M240 144H422V150H240z"/>
+                  <path fill="url(#eq-papel)" d="M294 131h72v5h-72zM240 132.5h32v3h-32z"/><path fill="url(#eq-petroleo)" d="M303 131V106l12 7v18z"/><path fill="url(#eq-celeste)" d="M317 131V82l17 11v38z"/><path fill="url(#eq-respaldo)" d="M336 131V106l15-9v34z"/><path fill="#A8DBF4" d="M317 82l3 2v47h-3z"/><path fill="none" stroke="#DFF3FC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M323 94l8 4M323 101l8 3M323 108l8 2M323 115l8 1M323 122h8" opacity=".75"/><path fill="none" stroke="#8FC3DA" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M306 114l6 2M306 120h6M340 110l7-2M340 117l7-1M340 124h7" opacity=".8"/>
+                  <path fill="url(#eq-azul)" d="M396 134l5-19h24l-4 19z"/><path fill="#6CC1EA" d="M401 115h24l-.4 1.600h-24z"/><path fill="url(#eq-metal)" d="M384 133h38v3h-38z"/>
                 </g>
-                <path fill="#2C86B8" d="M230 114a5 5 0 015-5h22a5 5 0 015 5v24h-32zM400 114a5 5 0 015-5h22a5 5 0 015 5v24h-32z"/>
-                <path fill="#0573AE" d="M492 110a3 3 0 00-6 0v38h-30a3 3 0 000 7h14v25h-12v4h28v-4h-12v-25h18z"/>
-                <path fill="#0B4560" d="M212 136H450V143H212zM234 143h6v41h-6zM422 143h6v41h-6z"/>
-                <path fill="#FFFFFF" d="M294 131h72v5h-72zM240 133h32v3h-32z"/><path fill="#0B4560" d="M303 131V106l12 7v18z"/><path fill="#3FA9E0" d="M317 131V82l17 11v38z"/><path fill="#7FA9BC" d="M336 131V106l15-9v34z"/>
-                <path fill="#0573AE" d="M396 134l5-19h24l-4 19z"/><path fill="#0B4560" d="M384 133h38v3h-38z"/>
-                <path fill="none" stroke="#2E7F70" stroke-width="4" stroke-linecap="round" d="M572 164V126M572 156l-15-20M572 156l15-21M572 146l-10-22M572 146l11-20"/><path fill="#0B4560" d="M559 162h26l-4 24h-18z"/>
+                <g fill="url(#eq-apoyo)"><ellipse cx="572" cy="186" rx="24" ry="6"/></g><path fill="none" stroke="#23614F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M572 164V126"/><path fill="none" stroke="#4C9C7D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M572 156l-15-20M572 156l15-21M572 146l-10-22M572 146l11-20"/><path fill="url(#eq-maceta)" d="M559 162h26l-4 24h-18z"/><path fill="#3B86A5" d="M557.500 160.500h29v4h-29z"/>
+              </svg>
+              <svg class="sala__luz" viewBox="0 0 618 196" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+                <g class="solo-amplio"><path fill="#FFF3D2" d="M271 57h22v2.5h-22zM363 57h22v2.5h-22z"/><path fill="#FFF1D0" d="M236 133.5H328L322 136.5H242zM328 133.5H420L414 136.5H334z" opacity=".75" class="solo-amplio"/></g>
+                <g class="sala__mesa"><g class="sala__neon"><ellipse cx="327" cy="110" rx="62" ry="48" fill="url(#eq-neon)"/><ellipse cx="327" cy="135" rx="58" ry="4.5" fill="url(#eq-neon)"/><path fill="#3FA9E0" opacity=".3" d="M303 131V106l12 7v18zM317 131V82l17 11v38zM336 131V106l15-9v34z"/><path fill="none" stroke="#3FA9E0" stroke-width="6" stroke-linejoin="round" opacity="0.22" d="M303 131V106l12 7v18zM317 131V82l17 11v38zM336 131V106l15-9v34z"/><path fill="none" stroke="#5FC0F0" stroke-width="3" stroke-linejoin="round" opacity="0.45" d="M303 131V106l12 7v18zM317 131V82l17 11v38zM336 131V106l15-9v34z"/><path fill="none" stroke="#D3F0FF" stroke-width="1.1" stroke-linejoin="round" opacity="0.95" d="M303 131V106l12 7v18zM317 131V82l17 11v38zM336 131V106l15-9v34z"/></g></g>
               </svg>
               <div class="sala__rotulo"><strong>Dirección</strong><span>Socios fundadores · Gerencia</span></div>
             </div>
             <ul class="corte__areas">
               <li class="sala sala--grande">
+                <svg class="sala__luz" viewBox="0 0 304 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+                <ellipse cx="233" cy="103" rx="44" ry="36" fill="url(#eq-halo)"/><path fill="url(#eq-haz)" d="M227 102L240 108 236 128H178z" opacity=".85"/>
+              </svg>
                 <svg viewBox="0 0 304 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-                  <path fill="#0B4560" d="M204 26H280V80H204z"/><path fill="#FFFFFF" d="M208 30H276V76H208z"/><path fill="none" stroke="#7DACC2" stroke-width="2" d="M216 40H268M216 48H254M216 56H246M216 64H238"/><path fill="#3FA9E0" d="M258 62l-3 12 6-3 6 3-3-12z"/><circle cx="261" cy="60" r="7" fill="#0573AE"/>
-                  <path fill="#0573AE" d="M64 98a3 3 0 016 0v40h30a3 3 0 010 7H86v27h12v4H70v-4h12v-27H64z"/>
-                  <path fill="#0B4560" d="M112 126H268V133H112zM122 133h6v43h-6zM216 133h46v43h-46z"/><path fill="#17607F" d="M220 137h38v16h-38zM220 156h38v16h-38z"/><path fill="#D6EAF4" d="M234 143h10v2h-10zM234 162h10v2h-10z"/>
-                  <path fill="#FFFFFF" d="M128 122h48v4h-48z"/><path fill="#03222E" d="M140 113h24v9h-24zM148 102h8l3 11h-14zM159 97a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                  <path fill="#0573AE" d="M188 120h32v6h-32z"/><path fill="#FFFFFF" d="M190 115h30v5h-30z"/><path fill="#3FA9E0" d="M187 109h31v6h-31z"/>
-                  <path fill="none" stroke="#03222E" stroke-width="3" stroke-linecap="round" d="M250 124V108L238 94"/><path fill="#03222E" d="M242 123h16v3h-16zM228 100l6-12 11 7z"/>
-                  <path fill="none" stroke="#2E7F70" stroke-width="3.5" stroke-linecap="round" d="M38 156V126M38 150l-11-15M38 150l11-15M38 142l-7-17M38 142l8-15"/><path fill="#0B4560" d="M27 154h22l-3 22H30z"/>
-                </svg>
+                <g fill="url(#eq-apoyo)"><ellipse cx="38" cy="177" rx="18" ry="5"/><ellipse cx="84" cy="177" rx="26" ry="5"/><ellipse cx="190" cy="177" rx="84" ry="7"/></g>
+                <path fill="url(#eq-petroleo)" d="M204 26H280V80H204z"/><path fill="url(#eq-papel)" d="M208 30H276V76H208z"/><path fill="none" stroke="#7DACC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M216 40H268M216 48H254M216 56H246M216 64H238"/><path fill="url(#eq-celeste)" d="M258 62l-3 12 6-3 6 3-3-12z"/><circle cx="261" cy="60" r="7" fill="url(#eq-azul)"/><path fill="none" stroke="#8CCBEB" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="M257 58a4.5 4.5 0 014-3"/><path fill="#FFFFFF" d="M208 30H232L208 62z" opacity=".55"/><path fill="none" stroke="#5E9DB9" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" d="M204.5 26.5H279.500"/>
+                <path fill="url(#eq-azul)" d="M64 98a3 3 0 016 0v40h30a3 3 0 010 7H86v27h12v4H70v-4h12v-27H64z"/><path fill="#6CC1EA" d="M70 138h29v1.5h-29z"/>
+                <path fill="url(#eq-metal)" d="M122 131h6v45h-6z"/><path fill="url(#eq-petroleo)" d="M216 132h46v44h-46z"/><path fill="url(#eq-cajon)" d="M220 138h38v15h-38zM220 156h38v16h-38z"/><path fill="#5FA9C6" d="M220 138h38v1h-38zM220 156h38v1h-38z"/><path fill="#E9F3F8" d="M234 144h10v2h-10zM234 162h10v2h-10z"/><path fill="url(#eq-bajo)" d="M128 133H262V141H128z"/>
+                <path fill="url(#eq-madera)" d="M112 127H268V133H112z"/><path fill="url(#eq-tapa)" d="M116 123.5H264L268 127.500H112z"/><path fill="#FFF1D0" d="M176 124H242L238 127H170z" opacity=".85"/>
+                <path fill="url(#eq-papel)" d="M128 122h48v4h-48z"/><path fill="url(#eq-metal)" d="M140 113h24v9h-24zM148 102h8l3 11h-14zM159 97a7 7 0 11-14 0 7 7 0 0114 0z"/><path fill="none" stroke="#6F98AA" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M148 95a4.5 4.5 0 014-3M141 114.5H163"/>
+                <path fill="url(#eq-azul)" d="M188 120h32v6h-32z"/><path fill="url(#eq-papel)" d="M190 115h30v5h-30z"/><path fill="url(#eq-celeste)" d="M187 109h31v6h-31z"/>
+                <path fill="none" stroke="#03222E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M250 124V108L238 94"/><path fill="url(#eq-metal)" d="M242 122.5h16v3.5h-16zM228 100l6-12 11 7z"/><path fill="#FFF3D2" d="M228 100l1-1.800 12 5.200-1 1.600z"/>
+                <path fill="none" stroke="#23614F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M38 156V126"/><path fill="none" stroke="#4C9C7D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M38 150l-11-15M38 150l11-15M38 142l-7-17M38 142l8-15"/><path fill="url(#eq-maceta)" d="M27 154h22l-3 22H30z"/><path fill="#3B86A5" d="M25.5 152.5h25v3.5h-25z"/>
+              </svg>
                 <div class="sala__rotulo"><strong>Representación<br>técnica</strong></div>
               </li>
               <li class="sala sala--grande sala--oficina">
+                <svg class="sala__luz" viewBox="0 0 304 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+                <g class="solo-angosto"><ellipse cx="266" cy="78" rx="42" ry="32" fill="url(#eq-halo)"/></g>
+              </svg>
                 <svg viewBox="0 0 304 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-                  <g class="sala__plano"><path fill="#FFFFFF" d="M84 82H124V112H84z"/><path fill="none" stroke="#0573AE" stroke-width="1.6" d="M90 106V94l14-7 14 7v12zM100 106v-8h8v8"/></g>
-                  <path fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" d="M42 144L36 104M58 144L62 108"/><path fill="none" stroke="#3FA9E0" stroke-width="6" stroke-linecap="round" d="M50 144V96"/><path fill="#0B4560" d="M32 136h36l-3 40H35z"/>
-                  <path fill="#0B4560" d="M160 142h7l-10 34h-7zM262 142h7l10 34h-7zM158 160h112v4H158zM152 84H274L288 143H138z"/><path fill="#FFFFFF" d="M158 90H268L279 137H147z"/>
-                  <path fill="none" stroke="#0573AE" stroke-width="2.4" d="M170 98H254L262 129H162zM210 98L209 129M166 114H188M209 112H232M244 112H258"/>
-                  <path fill="#0573AE" d="M194 148a4 4 0 014-4h30a4 4 0 014 4v6h-38z"/><path fill="#03222E" d="M211 154h4v18h-4zM200 172h26v4h-26z"/>
-                  <g class="solo-angosto"><path fill="none" stroke="#03222E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M276 92L290 78 272 68"/><path fill="#03222E" d="M260 76l6-14 11 7z"/></g>
-                </svg>
+                <g fill="url(#eq-apoyo)"><ellipse cx="50" cy="177" rx="26" ry="6"/><ellipse cx="213" cy="177" rx="74" ry="7"/></g>
+                <g class="sala__plano"><path fill="url(#eq-papel)" d="M84 82H124V112H84z"/><path fill="none" stroke="#0573AE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M90 106V94l14-7 14 7v12zM100 106v-8h8v8"/><path fill="#D9A05B" d="M102 80.500h4v3.5h-4z"/></g>
+                <path fill="none" stroke="#F4EBDC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M42 144L36 104M58 144L62 108"/><path fill="none" stroke="#3FA9E0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M50 144V96"/><path fill="none" stroke="#C9BBA3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M44.5 142L38.500 104M60.500 142L64.5 109"/><path fill="none" stroke="#1F7FB3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M52.5 142V97"/><path fill="url(#eq-maceta)" d="M32 136h36l-3 40H35z"/><path fill="#3B86A5" d="M31 134.5h38v3.5H31z"/>
+                <path fill="url(#eq-metal)" d="M160 142h7l-10 34h-7zM262 142h7l10 34h-7zM158 160h112v4H158z"/><path fill="url(#eq-madera)" d="M152 84H274L288 143H138z"/><path fill="#E6C8A0" d="M152 84H274L274.600 86.5H151.400z"/><path fill="url(#eq-papel)" d="M158 90H268L279 137H147z"/><path fill="url(#eq-halo)" d="M158 90H268L279 137H147z" opacity=".45"/>
+                <path fill="none" stroke="#0573AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M170 98H254L262 129H162zM210 98L209 129M166 114H188M209 112H232M244 112H258"/><path fill="url(#eq-bajo)" d="M157 143H271L273 151H155z"/>
+                <path fill="url(#eq-azul)" d="M194 148a4 4 0 014-4h30a4 4 0 014 4v6h-38z"/><path fill="#6CC1EA" d="M197 144h32v1.5h-32z"/><path fill="url(#eq-metal)" d="M211 154h4v18h-4zM200 172h26v4h-26z"/>
+                <g class="solo-angosto"><path fill="none" stroke="#03222E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M276 92L290 78 272 68"/><path fill="url(#eq-metal)" d="M260 76l6-14 11 7z"/><path fill="#FFF3D2" d="M260 76l1-2 12 5.5-1 1.5z"/></g>
+              </svg>
                 <div class="sala__rotulo"><strong>Oficina técnica</strong><span>Maestro mayor de obra · Arquitectura</span></div>
               </li>
               <li class="sala sala--media">
                 <svg viewBox="0 0 199 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-                  <path fill="#03222E" d="M52 76H116V120H52zM81 120h6v6h-6zM72 125h24v3H72z"/><path fill="#0A3242" d="M55 79H113V117H55z"/><path fill="#3FA9E0" d="M63 100h8v12h-8zM87 94h8v18h-8z"/><path fill="#FFFFFF" d="M75 88h8v24h-8z"/><path fill="#FFD79A" d="M99 84h8v28h-8z"/>
-                  <path fill="#03222E" d="M28 104h17v24H28z"/><path fill="#FFD79A" d="M31 107h11v5H31z"/><path fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 2.4" d="M31 117H42M31 121H42M31 125H42"/>
-                  <path fill="#0573AE" d="M126 92h10v36h-10zM150 92h10v36h-10z"/><path fill="#FFFFFF" d="M138 92h10v36h-10zM128 98h6v9h-6zM152 98h6v9h-6z"/><path fill="#3FA9E0" d="M140 98h6v9h-6zM162 92h10v36h-10z"/><path fill="#FFFFFF" d="M164 98h6v9h-6z"/>
-                  <path fill="#0B4560" d="M20 128H179V135H20zM28 135h6v41h-6zM132 135h40v41h-40z"/><path fill="#17607F" d="M136 139h32v15h-32zM136 157h32v15h-32z"/><path fill="#D6EAF4" d="M147 145h10v2h-10zM147 163h10v2h-10z"/>
-                  <path fill="#2C86B8" d="M62 124a6 6 0 016-6h32a6 6 0 016 6v24a6 6 0 01-6 6H68a6 6 0 01-6-6z"/><path fill="#03222E" d="M82 154h4v18h-4zM70 172h28v4H70z"/>
-                </svg>
+                <g fill="url(#eq-apoyo)"><ellipse cx="84" cy="177" rx="26" ry="5"/><ellipse cx="100" cy="177" rx="82" ry="7"/></g>
+                <path fill="url(#eq-metal)" d="M52 76H116V120H52zM81 120h6v6h-6zM72 125h24v3H72z"/><path fill="url(#eq-petroleo)" d="M55 79H113V117H55z"/><path fill="url(#eq-celeste)" d="M63 100h8v12h-8zM87 94h8v18h-8z"/><path fill="url(#eq-papel)" d="M75 88h8v24h-8z"/><path fill="#FFD79A" d="M99 84h8v28h-8z"/><path fill="#FFFFFF" d="M55 79H84L62 117H55z" opacity=".1"/><path fill="none" stroke="#5B7F8E" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" d="M52.5 76.5H115.5"/>
+                <path fill="url(#eq-metal)" d="M28 104h17v24H28z"/><path fill="#FFD79A" d="M31 107h11v5H31z"/><path fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M31 117H42M31 121H42M31 125H42" stroke-dasharray="0.100 4.400"/>
+                <path fill="url(#eq-azul)" d="M126 92h10v36h-10zM150 92h10v36h-10z"/><path fill="url(#eq-papel)" d="M138 92h10v36h-10zM128 98h6v9h-6zM152 98h6v9h-6z"/><path fill="url(#eq-celeste)" d="M140 98h6v9h-6zM162 92h10v36h-10z"/><path fill="url(#eq-papel)" d="M164 98h6v9h-6z"/><path fill="#2B1A08" d="M136 92h2v36h-2zM148 92h2v36h-2zM160 92h2v36h-2z" opacity=".28"/>
+                <path fill="url(#eq-metal)" d="M28 134h6v42h-6z"/><path fill="url(#eq-petroleo)" d="M132 134h40v42h-40z"/><path fill="url(#eq-cajon)" d="M136 140h32v14h-32zM136 157h32v15h-32z"/><path fill="#5FA9C6" d="M136 140h32v1h-32zM136 157h32v1h-32z"/><path fill="#E9F3F8" d="M147 146h10v2h-10zM147 163h10v2h-10z"/><path fill="url(#eq-bajo)" d="M34 135H172V143H34z"/>
+                <path fill="url(#eq-madera)" d="M20 129H179V135H20z"/><path fill="url(#eq-tapa)" d="M24 125.5H175L179 129.500H20z"/>
+                <path fill="url(#eq-respaldo)" d="M62 124a6 6 0 016-6h32a6 6 0 016 6v24a6 6 0 01-6 6H68a6 6 0 01-6-6z"/><path fill="none" stroke="#8CCBEB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M67 119.500H101"/><path fill="url(#eq-metal)" d="M82 154h4v18h-4zM70 172h28v4H70z"/>
+              </svg>
                 <div class="sala__rotulo"><strong>Administración<br>y contaduría</strong></div>
               </li>
               <li class="sala sala--media">
                 <svg viewBox="0 0 199 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-                  <path fill="#C2A67B" d="M100 66h24v22h-24zM146 104h26v26h-26zM100 144h34v28h-34z"/><path fill="#A98C62" d="M109 66h6v22h-6zM156 104h6v26h-6zM114 144h6v28h-6z"/><path fill="#3FA9E0" d="M128 72h18v16h-18zM140 150h32v22h-32z"/><path fill="#FFFFFF" d="M150 64h22v24h-22zM100 110h20v20h-20z"/><path fill="#0573AE" d="M123 114h18v16h-18z"/>
-                  <path fill="#0B4560" d="M92 56h5v120h-5zM174 56h5v120h-5zM92 88h87v5H92zM92 130h87v5H92zM92 172h87v4H92z"/>
-                  <path fill="#FFFFFF" d="M36 56h28v36H36z"/><path fill="#0B4560" d="M44 52h12v7H44z"/><path fill="none" stroke="#0573AE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M41 67l2.500 2.500 4-5M41 76l2.500 2.500 4-5M52 68h7M52 77h7M42 85h4M52 85h7"/>
-                  <path fill="#3FA9E0" d="M40 118h28v22H40z"/><path fill="#C2A67B" d="M40 142h32v26H40z"/><path fill="#A98C62" d="M53 142h6v26h-6z"/>
-                  <path fill="none" stroke="#03222E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M24 102h8L38 170H76"/><circle cx="37" cy="170" r="7" fill="#03222E"/><circle cx="37" cy="170" r="2.500" fill="#7DACC2"/>
-                </svg>
+                <g fill="url(#eq-apoyo)"><ellipse cx="136" cy="177" rx="56" ry="7"/><ellipse cx="54" cy="177" rx="34" ry="6"/></g>
+                <path fill="#2B1A08" d="M97 58H174V172H97z" opacity=".13"/><path fill="url(#eq-bajo)" d="M97 93H174V108H97zM97 135H174V149H97zM97 58H174V66H97z"/>
+                <path fill="url(#eq-carton)" d="M100 66h24v22h-24zM146 104h26v26h-26zM100 144h34v28h-34z"/><path fill="#8F714A" d="M109 66h6v22h-6zM156 104h6v26h-6zM114 144h6v28h-6z" opacity=".7"/><path fill="url(#eq-celeste)" d="M128 72h18v16h-18zM140 150h32v22h-32z"/><path fill="url(#eq-papel)" d="M150 64h22v24h-22zM100 110h20v20h-20z"/><path fill="url(#eq-azul)" d="M123 114h18v16h-18z"/>
+                <path fill="#FFFFFF" d="M100 66h24v1.5h-24zM146 104h26v1.5h-26zM100 144h34v1.5h-34zM128 72h18v1.5h-18zM140 150h32v1.5h-32zM123 114h18v1.5h-18z" opacity=".45"/>
+                <path fill="url(#eq-petroleo)" d="M92 56h5v120h-5zM174 56h5v120h-5z"/><path fill="url(#eq-petroleo)" d="M92 88h87v5H92zM92 130h87v5H92zM92 172h87v4H92z"/><path fill="#5FA9C6" d="M97 88h77v1.200h-77zM97 130h77v1.200h-77zM97 172h77v1.200h-77z"/>
+                <path fill="url(#eq-papel)" d="M36 56h28v36H36z"/><path fill="url(#eq-metal)" d="M44 52h12v7H44z"/><path fill="none" stroke="#0573AE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M41 67l2.5 2.5 4-5M41 76l2.5 2.5 4-5M52 68h7M52 77h7M42 85h4M52 85h7"/>
+                <path fill="url(#eq-celeste)" d="M40 118h28v22H40z"/><path fill="url(#eq-carton)" d="M40 142h32v26H40z"/><path fill="#8F714A" d="M53 142h6v26h-6z" opacity=".7"/><path fill="#FFFFFF" d="M40 118h28v1.5H40zM40 142h32v1.5H40z" opacity=".45"/>
+                <path fill="none" stroke="#03222E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M24 102h8L38 170H76"/><path fill="none" stroke="#6F98AA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="M25 101h7"/><circle cx="37" cy="170" r="7" fill="url(#eq-metal)"/><circle cx="37" cy="170" r="2.5" fill="#7DACC2"/>
+              </svg>
                 <div class="sala__rotulo"><strong>Compras</strong></div>
               </li>
               <li class="sala sala--chica">
                 <svg viewBox="0 0 199 186" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-                  <path fill="#FFFFFF" d="M48 54h28v34H48zM86 54h28v34H86zM124 54h28v34h-28z"/><path fill="#0573AE" d="M67 65a5 5 0 11-10 0 5 5 0 0110 0zM53 83a9 9 0 0118 0z"/><path fill="#0B4560" d="M105 65a5 5 0 11-10 0 5 5 0 0110 0zM91 83a9 9 0 0118 0z"/><path fill="#3FA9E0" d="M143 65a5 5 0 11-10 0 5 5 0 0110 0zM129 83a9 9 0 0118 0z"/>
-                  <path fill="#0573AE" d="M26 112a7 7 0 0114 0v24h34a5 5 0 015 5v13H33a7 7 0 01-7-7zM173 112a7 7 0 00-14 0v24h-34a5 5 0 00-5 5v13h46a7 7 0 007-7z"/><path fill="#03222E" d="M33 154h4v22h-4zM70 154h4v22h-4zM125 154h4v22h-4zM162 154h4v22h-4z"/>
-                  <path fill="#0B4560" d="M84 142h31v4H84zM98 146h4v26h-4zM89 172h22v4H89z"/><path fill="#FFFFFF" d="M88 135h8v7h-8zM103 135h8v7h-8z"/>
-                  <g class="solo-angosto" transform="translate(-222 0)"><path fill="none" stroke="#2E7F70" stroke-width="3.5" stroke-linecap="round" d="M38 156V126M38 150l-11-15M38 150l11-15M38 142l-7-17M38 142l8-15"/><path fill="#0B4560" d="M27 154h22l-3 22H30z"/></g>
-                </svg>
+                <g fill="url(#eq-apoyo)"><ellipse cx="52" cy="177" rx="36" ry="6"/><ellipse cx="147" cy="177" rx="36" ry="6"/><ellipse cx="100" cy="177" rx="18" ry="5"/></g>
+                <path fill="url(#eq-papel)" d="M48 54h28v34H48zM86 54h28v34H86zM124 54h28v34h-28z"/><path fill="url(#eq-azul)" d="M67 65a5 5 0 11-10 0 5 5 0 0110 0zM53 83a9 9 0 0118 0z"/><path fill="url(#eq-petroleo)" d="M105 65a5 5 0 11-10 0 5 5 0 0110 0zM91 83a9 9 0 0118 0z"/><path fill="url(#eq-celeste)" d="M143 65a5 5 0 11-10 0 5 5 0 0110 0zM129 83a9 9 0 0118 0z"/>
+                <path fill="url(#eq-metal)" d="M33 154h4v22h-4zM70 154h4v22h-4zM125 154h4v22h-4zM162 154h4v22h-4z"/><path fill="url(#eq-bajo)" d="M33 154H79V161H33zM120 154H166V161H120z"/>
+                <path fill="url(#eq-azul)" d="M26 112a7 7 0 0114 0v24h34a5 5 0 015 5v13H33a7 7 0 01-7-7zM173 112a7 7 0 00-14 0v24h-34a5 5 0 00-5 5v13h46a7 7 0 007-7z"/><path fill="url(#eq-celeste)" d="M40 136h34a5 5 0 014 3H40zM159 136h-34a5 5 0 00-4 3h38z"/><path fill="#02374F" d="M39 112h1.5v32H39zM158.500 112h1.5v32h-1.5z" opacity=".45"/>
+                <path fill="url(#eq-metal)" d="M98 146h4v26h-4zM89 172h22v4H89z"/><path fill="url(#eq-madera)" d="M84 143h31v4H84z"/><path fill="url(#eq-tapa)" d="M86 141h27l2 2.5H84z"/><path fill="url(#eq-papel)" d="M88 134h8v7h-8zM103 134h8v7h-8z"/>
+                <g class="solo-angosto" transform="translate(-222 0)"><g fill="url(#eq-apoyo)"><ellipse cx="38" cy="177" rx="18" ry="5"/></g><path fill="none" stroke="#23614F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M38 156V126"/><path fill="none" stroke="#4C9C7D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M38 150l-11-15M38 150l11-15M38 142l-7-17M38 142l8-15"/><path fill="url(#eq-maceta)" d="M27 154h22l-3 22H30z"/><path fill="#3B86A5" d="M25.5 152.5h25v3.5h-25z"/></g>
+              </svg>
                 <div class="sala__rotulo"><strong>Recursos humanos</strong></div>
               </li>
             </ul>
-            <svg class="corte__escalera" viewBox="0 0 102 588" preserveAspectRatio="none" aria-hidden="true">
-              <path fill="#17485D" stroke="#3A8DB8" stroke-width="1.2" d="M10 392H34V406H43V420H51V434H59V448H67V462H75V476H82V490H102V500H76L26 402H10zM10 196H34V210H43V224H51V238H59V252H67V266H75V280H82V294H102V304H76L26 206H10z" opacity=".75"/>
-              <path fill="#2F7DA3" stroke="#5DB9E8" stroke-width="1.2" d="M18 588V574H27V560H36V546H45V532H54V518H63V504H72V490H102V500H78L30 588zM18 392V378H27V364H36V350H45V336H54V322H63V308H72V294H102V304H78L30 392z"/>
-              <path fill="none" stroke="#5DB9E8" stroke-width="2" stroke-linecap="round" d="M19 574V538L73 454H101M46 532V496M19 378V342L73 258H101M46 336V300"/>
-              <path fill="none" stroke="#3A8DB8" stroke-width="1.5" d="M34 196V160H101M56 160V196M78 160V196"/><path fill="#17485D" stroke="#3A8DB8" stroke-width="1.2" d="M34 196H102V204H34z"/>
-              <path fill="#17485D" stroke="#3A8DB8" stroke-width="1.2" d="M0 196H34V206H0zM0 392H34V402H0zM0 0H10V60H0zM0 206H10V262H0zM0 402H10V458H0z"/>
-              <path fill="#FFD79A" d="M59 0h2v30h-2zM46 44a14 14 0 0128 0z"/>
+            <svg class="corte__escalera" viewBox="0 0 138 588" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse cx="0" cy="136" rx="96" ry="66" fill="url(#eq-puerta)"/>
+              <path fill="#1B4F65" d="M26 196H138V204H26z"/><path fill="none" stroke="#3E7B95" stroke-width="1.2" d="M50 196V163M72 196V163M94 196V163M116 196V163"/><path fill="none" stroke="#5794AF" stroke-width="2.4" d="M50 163H138"/>
+              <ellipse cx="80" cy="60" rx="78" ry="96" fill="url(#eq-puerta)"/>
+              <g id="eq-piso">
+                <ellipse cx="0" cy="528" rx="96" ry="66" fill="url(#eq-puerta)"/>
+                <path fill="url(#eq-tramo-fondo)" d="M114 490V476H101.4V462H88.9V448H76.3V434H63.7V420H51.1V406H38.6V392H26H0V402H25L110 500H114z"/><path fill="none" stroke="#5B8FA6" stroke-width="1.6" d="M114 476H101.4M101.4 462H88.9M88.9 448H76.3M76.3 434H63.7M63.7 420H51.1M51.1 406H38.6M38.6 392H26M26 392H0"/>
+                <path fill="none" stroke="#3E7B95" stroke-width="1.2" d="M107.7 476v-33M82.6 448v-33M57.4 420v-33M32.3 392v-33"/><path fill="none" stroke="#5794AF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M110 457L107.7 443L32.3 359H24"/>
+                <path fill="#021821" opacity=".32" d="M38 588L113 500H138V588z"/>
+                <path fill="url(#eq-tramo)" d="M26 588V574H38.6V560H51.1V546H63.7V532H76.3V518H88.9V504H101.4V490H114H138V500H113L38 588z"/><path fill="none" stroke="#FFDDA8" stroke-width="2" d="M26 574H38.6M38.6 560H51.1M51.1 546H63.7M63.7 532H76.3M76.3 518H88.9M88.9 504H101.4M101.4 490H114M114 490H138"/>
+                <path fill="none" stroke="#7DB9D3" stroke-width="1.4" d="M32.3 574v-33M57.4 546v-33M82.6 518v-33M107.7 490v-33M126 490v-33"/><path fill="none" stroke="#C9A47C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M28 545L110 457H138"/>
+              </g>
+              <use href="#eq-piso" y="-196"/>
+              <path fill="#24596F" d="M0 0H7V62H0zM0 206H7V262H0zM0 402H7V458H0z"/>
+              <path fill="#C9A47C" d="M79 0h2v36h-2z"/><path fill="#FFD79A" d="M64 52a16 16 0 0132 0z"/><path fill="#FFF6DC" d="M66 51h28v2.5H66z"/>
             </svg>
           </div>
           <span class="corte__losa" aria-hidden="true"></span>
@@ -748,6 +792,80 @@
         </div>
       </div>
     </section>
+
+    <!-- 10. Flota -->
+    <section class="sec sec--blanco flota" id="flota" aria-labelledby="h2-flota">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Nuestra flota</p>
+          <h2 id="h2-flota">Medios propios para construir.</h2>
+        </header>
+        <ul class="flota__lista">
+          <li class="flota__item">
+            <div class="flota__piso"><img src="assets/marca/flota-camion-cgc-construcciones.webp" width="354" height="185" alt="" loading="lazy"></div>
+            <h3><button class="flota__ver" type="button" aria-haspopup="dialog">Camiones</button></h3>
+            <p>De carga y con tanque, más carretón y batea.</p>
+            <ul class="flota__unidades" hidden>
+              <li class="unidad"><img src="assets/marca/flota-camion-cgc-construcciones.webp" width="354" height="185" alt="" loading="lazy"><p><span>Camión con baranda</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-camion-playo-cgc-construcciones.webp" width="375" height="186" alt="" loading="lazy"><p><span>Camión playo</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-camion-liviano-cgc-construcciones.webp" width="336" height="184" alt="" loading="lazy"><p><span>Camión liviano</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-camion-tanque-cgc-construcciones.webp" width="392" height="188" alt="" loading="lazy"><p><span>Camión con tanque</span></p></li>
+            </ul>
+          </li>
+          <li class="flota__item">
+            <div class="flota__piso"><img src="assets/marca/flota-camioneta-cgc-construcciones.webp" width="244" height="111" alt="" loading="lazy"></div>
+            <h3><button class="flota__ver" type="button" aria-haspopup="dialog">Camionetas</button></h3>
+            <p>Pick-ups 4x2 y 4x4.</p>
+            <ul class="flota__unidades" hidden>
+              <li class="unidad"><img src="assets/marca/flota-camioneta-cgc-construcciones.webp" width="244" height="111" alt="" loading="lazy"><p><span>Pick-up 4x2</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-pickup-4x4-cgc-construcciones.webp" width="260" height="112" alt="" loading="lazy"><p><span>Pick-up 4x4</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-pickup-4x2-cgc-construcciones.webp" width="253" height="116" alt="" loading="lazy"><p><span>Pick-up 4x2</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-camioneta-cgc-construcciones.webp" width="244" height="111" alt="" loading="lazy"><p><span>Pick-up 4x4</span></p></li>
+            </ul>
+          </li>
+          <li class="flota__item">
+            <div class="flota__piso"><img src="assets/marca/flota-utilitario-cgc-construcciones.webp" width="259" height="135" alt="" loading="lazy"></div>
+            <h3><button class="flota__ver" type="button" aria-haspopup="dialog">Utilitarios</button></h3>
+            <p>Unidades livianas de carga.</p>
+            <ul class="flota__unidades" hidden>
+              <li class="unidad"><img src="assets/marca/flota-utilitario-cgc-construcciones.webp" width="259" height="135" alt="" loading="lazy"><p><span>Furgón</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-compacta-1-cgc-construcciones.webp" width="277" height="123" alt="" loading="lazy"><p><span>Pick-up compacta</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-compacta-2-cgc-construcciones.webp" width="291" height="133" alt="" loading="lazy"><p><span>Pick-up compacta</span></p></li>
+            </ul>
+          </li>
+          <li class="flota__item">
+            <div class="flota__piso"><img src="assets/marca/flota-maquinaria-cgc-construcciones.webp" width="423" height="176" alt="" loading="lazy"></div>
+            <h3><button class="flota__ver" type="button" aria-haspopup="dialog">Maquinaria</button></h3>
+            <p>Retrocargadora 4x4, autoelevador, hormigoneras y placa compactadora.</p>
+            <ul class="flota__unidades" hidden>
+              <li class="unidad"><img src="assets/marca/flota-maquinaria-cgc-construcciones.webp" width="423" height="176" alt="" loading="lazy"><p><span>Retrocargadora 4x4</span></p></li>
+              <li class="unidad"><img src="assets/marca/flota-autoelevador-cgc-construcciones.webp" width="347" height="174" alt="" loading="lazy"><p><span>Autoelevador</span></p></li>
+            </ul>
+          </li>
+        </ul>
+        <p class="flota__nota">Imágenes ilustrativas.</p>
+      </div>
+    </section>
+
+    <!-- Unidades de una categoría (dialog): main.js le copia la lista de la tarjeta -->
+    <dialog class="ficha flota-ficha" id="flota-ficha" aria-labelledby="flota-ficha-titulo">
+      <div class="flota-ficha__inner">
+        <header class="ficha__cabecera">
+          <div class="ficha__titulos">
+            <p class="ficha__eyebrow">Nuestra flota</p>
+            <h3 class="ficha__titulo" id="flota-ficha-titulo"></h3>
+          </div>
+          <button class="ficha__cerrar" type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </header>
+        <ul class="flota-ficha__lista"></ul>
+        <p class="flota-ficha__nota">Imágenes ilustrativas.</p>
+        <nav class="flota-ficha__pie" aria-label="Navegación entre categorías">
+          <button class="ficha__nav" type="button" data-mover="-1">← <span></span></button>
+          <p class="ficha__pos js-pos"></p>
+          <button class="ficha__nav" type="button" data-mover="1"><span></span> →</button>
+        </nav>
+      </div>
+    </dialog>
 
     <!-- 11. Contacto -->
     <section class="sec sec--negro" id="contacto" aria-labelledby="h2-contacto">

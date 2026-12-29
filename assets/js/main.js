@@ -676,64 +676,86 @@
     $('#ficha').scrollTop = 0;
   }
 
-  // Zoom entre la tarjeta y la ficha. Al cerrar vuelve a la tarjeta de la obra que se estaba viendo
-  let zoomActual = [];
-  function zoomFicha(cerrando) {
-    const dialogo = $('#ficha');
-    if (reduceMotion.matches || !dialogo.animate) return null;
-    const tarjetaObra = $('#grid-obras').children[indiceObra];
-    const c = tarjetaObra.getBoundingClientRect();
-    const d = dialogo.getBoundingClientRect();
-    const dx = c.left + c.width / 2 - (d.left + d.width / 2);
-    const dy = c.top + c.height / 2 - (d.top + d.height / 2);
-    const escala = c.width / d.width;
-    const recorte = Math.max(0, (d.height - c.height / escala) / 2);
-    const giro = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2))) * -28;
-    const cuadros = [
-      { opacity: 0, clipPath: `inset(${recorte}px 0px round 20px)`, transform: `perspective(1600px) translate3d(${dx}px, ${dy}px, 0) rotateY(${giro}deg) scale(${escala})` },
-      { opacity: 1, offset: 0.25 },
-      // el recorte termina por fuera para no cortar el resplandor
-      { opacity: 1, clipPath: 'inset(-80px -80px round 20px)', transform: 'perspective(1600px) translate3d(0, 0, 0) rotateY(0deg) scale(1)' },
-    ];
-    const opciones = { duration: cerrando ? 420 : 720, easing: cerrando ? 'cubic-bezier(.5, 0, .3, 1)' : 'cubic-bezier(.6, .05, .15, 1)', direction: cerrando ? 'reverse' : 'normal', fill: 'both' };
-    zoomActual = [
-      dialogo.animate(cuadros, opciones),
-      dialogo.animate([{ opacity: 0 }, { opacity: 1 }], { ...opciones, pseudoElement: '::backdrop' }),
-    ];
-    // Al terminar de abrir se sueltan: la ficha queda sin transformaciones
-    if (!cerrando) {
-      const propias = zoomActual;
-      propias[0].onfinish = () => propias.forEach((a) => a.cancel());
+  // Ventana que se abre con zoom desde una tarjeta y vuelve a ella al cerrar (ficha de obra y flota).
+  // tarjeta() y boton() se consultan en el momento: adentro se puede haber pasado a otra
+  function crearVentana(dialogo, tarjeta, boton) {
+    let actual = [];
+    let cerrandose = false;
+
+    function zoom(cerrando) {
+      if (reduceMotion.matches || !dialogo.animate) return null;
+      const c = tarjeta().getBoundingClientRect();
+      const d = dialogo.getBoundingClientRect();
+      const dx = c.left + c.width / 2 - (d.left + d.width / 2);
+      const dy = c.top + c.height / 2 - (d.top + d.height / 2);
+      const escala = c.width / d.width;
+      const recorte = Math.max(0, (d.height - c.height / escala) / 2);
+      const giro = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2))) * -28;
+      const cuadros = [
+        { opacity: 0, clipPath: `inset(${recorte}px 0px round 20px)`, transform: `perspective(1600px) translate3d(${dx}px, ${dy}px, 0) rotateY(${giro}deg) scale(${escala})` },
+        { opacity: 1, offset: 0.25 },
+        // el recorte termina por fuera para no cortar el resplandor
+        { opacity: 1, clipPath: 'inset(-80px -80px round 20px)', transform: 'perspective(1600px) translate3d(0, 0, 0) rotateY(0deg) scale(1)' },
+      ];
+      const opciones = { duration: cerrando ? 420 : 720, easing: cerrando ? 'cubic-bezier(.5, 0, .3, 1)' : 'cubic-bezier(.6, .05, .15, 1)', direction: cerrando ? 'reverse' : 'normal', fill: 'both' };
+      actual = [
+        dialogo.animate(cuadros, opciones),
+        dialogo.animate([{ opacity: 0 }, { opacity: 1 }], { ...opciones, pseudoElement: '::backdrop' }),
+      ];
+      // Al terminar de abrir se sueltan: la ventana queda sin transformaciones
+      if (!cerrando) {
+        const propias = actual;
+        propias[0].onfinish = () => propias.forEach((a) => a.cancel());
+      }
+      return actual[0];
     }
-    return zoomActual[0];
+
+    function cerrar() {
+      if (cerrandose || !dialogo.open) return;
+      // Si todavía se estaba abriendo, se desanda desde donde iba
+      const abriendo = actual.length > 0 && actual[0].playState === 'running';
+      if (abriendo) actual.forEach((a) => a.reverse());
+      const vuelta = abriendo ? actual[0] : zoom(true);
+      if (!vuelta) { dialogo.close(); return; }
+      cerrandose = true;
+      vuelta.onfinish = () => dialogo.close();
+    }
+
+    $$('[data-cerrar]', dialogo).forEach((b) => b.addEventListener('click', cerrar));
+    // Clic en el fondo oscuro (fuera del contenido) y Esc
+    dialogo.addEventListener('click', (e) => { if (e.target === dialogo) cerrar(); });
+    dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+    // Al cerrar: se libera el scroll del body y el foco vuelve a la última tarjeta que se vio
+    dialogo.addEventListener('close', () => {
+      cerrandose = false;
+      actual.forEach((a) => a.cancel());
+      actual = [];
+      document.documentElement.classList.remove('ficha-abierta');
+      const destino = boton();
+      if (destino) {
+        const r = destino.getBoundingClientRect();
+        destino.focus({ preventScroll: r.bottom > 0 && r.top < window.innerHeight });
+      }
+    });
+
+    return function abrir() {
+      dialogo.scrollTop = 0;
+      document.documentElement.classList.add('ficha-abierta');
+      if (typeof dialogo.showModal === 'function') {
+        dialogo.showModal();
+        zoom(false);
+      }
+      // El foco va a la X al abrir; el navegador mantiene el foco dentro del modal
+      $('.ficha__cerrar', dialogo).focus({ preventScroll: true });
+    };
   }
 
-  let cerrandoFicha = false;
-  function cerrarFicha() {
-    const dialogo = $('#ficha');
-    if (cerrandoFicha || !dialogo.open) return;
-    // Si todavía se estaba abriendo, se desanda desde donde iba
-    const abriendo = zoomActual.length > 0 && zoomActual[0].playState === 'running';
-    if (abriendo) zoomActual.forEach((a) => a.reverse());
-    const zoom = abriendo ? zoomActual[0] : zoomFicha(true);
-    if (!zoom) { dialogo.close(); return; }
-    cerrandoFicha = true;
-    zoom.onfinish = () => dialogo.close();
-  }
-
+  let abrirVentanaFicha;
   function abrirFicha(obra, disparador) {
-    const dialogo = $('#ficha');
     disparadorFicha = disparador;
     mostrarObra(Math.max(0, listaActual.indexOf(obra)));
-    dialogo.scrollTop = 0;
-    document.documentElement.classList.add('ficha-abierta');
-    if (typeof dialogo.showModal === 'function') {
-      dialogo.showModal();
-      zoomFicha(false);
-      entrarFicha(0, 340);
-    }
-    // El foco va a la X al abrir; el navegador mantiene el foco dentro del modal
-    $('.ficha__cerrar', dialogo).focus({ preventScroll: true });
+    abrirVentanaFicha();
+    entrarFicha(0, 340);
     track('ver_ficha_obra', { obra: obraActual.id, tipo: obraActual.tipo || '' });
   }
 
@@ -741,35 +763,11 @@
     const dialogo = $('#ficha');
     if (!dialogo) return;
 
-    $$('[data-cerrar]', dialogo).forEach((b) => {
-      b.addEventListener('click', cerrarFicha);
-    });
-
-    // Clic en el fondo oscuro (fuera del contenido) cierra
-    dialogo.addEventListener('click', (e) => {
-      if (e.target === dialogo) cerrarFicha();
-    });
-    // Esc
-    dialogo.addEventListener('cancel', (e) => {
-      e.preventDefault();
-      cerrarFicha();
-    });
-
-    // Al cerrar: se libera el scroll del body y el foco vuelve a la tarjeta que abrió el popup
-    dialogo.addEventListener('close', () => {
-      cerrandoFicha = false;
-      zoomActual.forEach((a) => a.cancel());
-      zoomActual = [];
-      document.documentElement.classList.remove('ficha-abierta');
-      // Si se navegó entre obras, el foco vuelve a la última que se vio
-      const actual = $('#grid-obras').children[indiceObra];
-      const destino = (actual && $('.obra__ver', actual)) || disparadorFicha;
-      if (destino) {
-        const r = destino.getBoundingClientRect();
-        destino.focus({ preventScroll: r.bottom > 0 && r.top < window.innerHeight });
-      }
-      disparadorFicha = null;
-    });
+    abrirVentanaFicha = crearVentana(
+      dialogo,
+      () => $('#grid-obras').children[indiceObra],
+      () => $('#grid-obras').children[indiceObra]?.querySelector('.obra__ver') || disparadorFicha,
+    );
 
     $('#ficha-foto-ant').addEventListener('click', () => mostrarFoto(indiceFoto - 1));
     $('#ficha-foto-sig').addEventListener('click', () => mostrarFoto(indiceFoto + 1));
@@ -793,6 +791,43 @@
       const dx = e.changedTouches[0].clientX - x0;
       x0 = null;
       if (Math.abs(dx) > 40) mostrarFoto(indiceFoto + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  // ===== Flota =====
+  // Cada tarjeta trae su lista oculta en el HTML; la ventana la copia al abrir y al pasar de categoría
+  function initFlota() {
+    const dialogo = $('#flota-ficha');
+    if (!dialogo || typeof dialogo.showModal !== 'function') return;
+    const tarjetas = $$('.flota__item');
+    const nombre = (i) => $('.flota__ver', tarjetas[i]).textContent;
+    const vecina = (paso) => (indice + paso + tarjetas.length) % tarjetas.length;
+    const flechas = $$('[data-mover]', dialogo);
+    const lista = $('.flota-ficha__lista', dialogo);
+    let indice = 0;
+    const mostrar = (i) => {
+      indice = i;
+      $('#flota-ficha-titulo').textContent = nombre(i);
+      lista.replaceChildren(...$('.flota__unidades', tarjetas[i]).cloneNode(true).children);
+      $('.js-pos', dialogo).textContent = `${i + 1} de ${tarjetas.length}`;
+      flechas.forEach((b) => { $('span', b).textContent = nombre(vecina(Number(b.dataset.mover))); });
+    };
+    const mover = (paso) => {
+      mostrar(vecina(paso));
+      dialogo.scrollTop = 0;
+      if (reduceMotion.matches) return;
+      // La franja blanca y la banda quedan quietas: se mueven los vehículos y sus nombres
+      [$('#flota-ficha-titulo'), ...$$('img, span', lista)].forEach((el) => el.animate(
+        [{ opacity: 0, transform: `translateX(${paso * 24}px)` }, {}],
+        { duration: 340, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+      ));
+    };
+    const abrir = crearVentana(dialogo, () => tarjetas[indice], () => $('.flota__ver', tarjetas[indice]));
+    tarjetas.forEach((t, i) => $('.flota__ver', t).addEventListener('click', () => { mostrar(i); abrir(); }));
+    flechas.forEach((b) => b.addEventListener('click', () => mover(Number(b.dataset.mover))));
+    dialogo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mover(-1);
+      if (e.key === 'ArrowRight') mover(1);
     });
   }
 
@@ -1145,6 +1180,20 @@
     alLlegar(corte, '-12% 0px -40% 0px', () => entrar(corte, 0));
   }
 
+  // Flota: los vehículos llegan de a uno y estacionan. En escritorio, los cuatro seguidos; más angosto, por fila
+  function initEntradaFlota() {
+    const lista = $('.flota__lista');
+    if (!lista || reduceMotion.matches || !('IntersectionObserver' in window) || !lista.getAnimations) return;
+    const pisos = $$('.flota__piso', lista);
+    pisos.forEach((el) => el.classList.add('por-ver'));
+    // Las imágenes cargan tarde (lazy): se esperan hasta 1,5 s para que no llegue un hueco
+    const llegar = (fila) => Promise.race([
+      Promise.allSettled(fila.map((el) => $('img', el).decode())), new Promise((r) => setTimeout(r, 1500)),
+    ]).then(() => fila.forEach((el, i) => entrar(el, i * 220)));
+    if (window.innerWidth >= 900) { alLlegar(lista, '-25% 0px -35% 0px', () => llegar(pisos)); return; }
+    [pisos.slice(0, 2), pisos.slice(2)].forEach((fila) => alLlegar(fila[0], '-12% 0px -28% 0px', () => llegar(fila)));
+  }
+
   // Contacto: datos, mapa y formulario. En escritorio entran juntos; más angosto, cada uno al llegar
   function initContacto() {
     const seccion = $('#contacto');
@@ -1186,6 +1235,7 @@
     initFiltros();
     initCursor3D($('#obras'), '#grid-obras > .obra', 9);
     initFicha();
+    initFlota();
     initFormulario();
     initServicios();
     initTarjetas();
@@ -1193,6 +1243,7 @@
     initDistingue();
     initBloques();
     initEquipo();
+    initEntradaFlota();
     initContacto();
     initEntradaServicios();
     initLuzServicios();
