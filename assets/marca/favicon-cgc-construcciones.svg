@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0773AD"/><text x="32" y="40" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="20" text-anchor="middle" fill="#FFFFFF">CGC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="cgc-grad-2" gradientUnits="userSpaceOnUse" x1="38.3941" y1="-2.846" x2="32.557" y2="62.8214"><stop offset="0" stop-color="#008dd2"/><stop offset="0.58" stop-color="#0f527a"/><stop offset="1" stop-color="#1e1621"/></linearGradient>
+<linearGradient id="cgc-grad-3" gradientUnits="userSpaceOnUse" x1="36.1674" y1="-29.3669" x2="1.5513" y2="-3.1065"><stop offset="0" stop-color="#c5c6c6"/><stop offset="1" stop-color="#00303f"/></linearGradient>
+</defs>
+<rect width="128" height="128" rx="16" fill="#fff"/>
+<g transform="translate(19 20.4)">
+<path fill="url(#cgc-grad-2)" fill-rule="evenodd" d="M38.2309 0L66.6794 19.0959L66.6794 25.9075L55.0956 33.7042L55.0956 61.8293C51.8103 61.9475 48.6241 62.3273 45.5278 62.9941L45.5278 45.523L38.2309 40.8132Z"/>
+<path fill="url(#cgc-grad-3)" fill-rule="evenodd" d="M53.4186 34.6844L73.6832 21.0441L73.6832 62.2942C78.9455 62.9975 84.3568 64.012 89.928 65.3063L89.928 66.6003C57.833 60.3763 23.4414 65.9441 0 87.2793L0 82.7949C6.0305 77.4295 12.2627 73.1625 18.7348 69.8834L18.7348 32.6914L40.1689 46.5262L40.1689 62.6593C44.4765 61.8591 48.89 61.3871 53.4186 61.2184Z"/>
+</g>
+</svg>

@@ -89,7 +89,8 @@ function cabeza(string $titulo): void
   <meta name="color-scheme" content="only light">
   <meta name="robots" content="noindex">
   <title><?= e($titulo) ?> | CGC Construcciones</title>
-  <link rel="icon" href="assets/marca/favicon-cgc-construcciones.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/marca/favicon-cgc-construcciones.svg?v=20261229" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=20270147">
   <link rel="stylesheet" href="assets/css/panel.css?v=20270148">
