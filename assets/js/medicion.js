@@ -1,4 +1,4 @@
-/* Medición anónima: cuenta en memoria y envía solo sumas a medir.php al salir de la página.
+/* Medición anónima: cuenta en memoria y envía solo sumas a medir.php, cada 30 s de uso y al salir de la página.
    Sin cookies ni identificadores. Qué se cuenta y por qué: docs/DECISIONES.md. */
 (() => {
   'use strict';
@@ -58,6 +58,7 @@
       return r.top <= medio && r.bottom > medio;
     });
     if (actual) sumar(`seg.${actual.id}`);
+    if (segundos % 30 === 0) enviar(); // así el panel ve también las visitas en curso
   }, 1000);
 
   // ===== Clics =====

@@ -1,7 +1,7 @@
 <?php
 /**
  * Medición del sitio: lo que comparten medir.php (suma) y panel.php (muestra).
- * Solo totales por mes, más las visitas de cada día, en private/medicion/AAAA-MM.json.
+ * Solo totales: por mes, por día y las visitas de cada hora, en private/medicion/AAAA-MM.json.
  * Nunca se guarda IP, navegador, identificador ni el detalle de una visita (docs/DECISIONES.md).
  */
 declare(strict_types=1);
@@ -50,12 +50,17 @@ function claves_permitidas(): array
     return $max;
 }
 
+/**
+ * Suma los contadores a los totales del mes, a los del día y, si es una visita nueva, a su hora.
+ * El archivo del mes queda así: {"visitas": 40, "seg.obras": 900, …, "dia.29": 12, "dias": {"29": {"visitas": 12, "hora.10": 3, …}}}
+ */
 function sumar(array $cuenta): void
 {
     if (!is_dir(CARPETA_MEDICION) && !@mkdir(CARPETA_MEDICION, 0700, true) && !is_dir(CARPETA_MEDICION)) {
         throw new RuntimeException('no se pudo crear private/medicion');
     }
-    $f = fopen(CARPETA_MEDICION . '/' . date('Y-m') . '.json', 'c+');
+    [$mes, $dia, $hora] = explode(' ', date('Y-m d H'));  // un solo reloj para las tres sumas
+    $f = fopen(CARPETA_MEDICION . "/$mes.json", 'c+');
     if (!$f || !flock($f, LOCK_EX)) {
         throw new RuntimeException('no se pudo abrir el archivo del mes');
     }
@@ -64,9 +69,16 @@ function sumar(array $cuenta): void
     if (!is_array($total)) {
         throw new RuntimeException('archivo del mes dañado: no se sobrescribe');
     }
+    $delDia = $total['dias'][$dia] ?? [];
     foreach ($cuenta as $k => $n) {
         $total[$k] = ($total[$k] ?? 0) + $n;
+        $delDia[$k] = ($delDia[$k] ?? 0) + $n;
     }
+    if (isset($cuenta['visitas'])) {
+        $total["dia.$dia"] = ($total["dia.$dia"] ?? 0) + $cuenta['visitas'];
+        $delDia["hora.$hora"] = ($delDia["hora.$hora"] ?? 0) + $cuenta['visitas'];
+    }
+    $total['dias'][$dia] = $delDia;
     $nuevo = json_encode($total);
     rewind($f);
     fwrite($f, $nuevo);

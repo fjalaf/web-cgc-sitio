@@ -36,9 +36,6 @@ foreach (claves_permitidas() as $k => $max) {
 if (!$cuenta) {
     terminar(400);
 }
-if (isset($cuenta['visitas'])) {
-    $cuenta['dia.' . date('d')] = 1;
-}
 
 try {
     sumar($cuenta);
