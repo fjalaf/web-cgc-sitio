@@ -39,12 +39,9 @@
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   }
 
-  // Eventos de medición. Descomentar cuando se instale GTM o GA4.
-  function track(evento, params = {}) {
-    // window.dataLayer = window.dataLayer || [];
-    // window.dataLayer.push({ event: evento, ...params });
-    // if (typeof window.gtag === 'function') window.gtag('event', evento, params);
-    return { evento, params };
+  // Avisa a medicion.js. Un evento nuevo se suma también a BOTONES, en medicion.php.
+  function track(evento) {
+    document.dispatchEvent(new CustomEvent('cgc:track', { detail: evento }));
   }
 
   function imgFoto(src, alt) {
@@ -65,7 +62,7 @@
     });
     document.addEventListener('click', (e) => {
       const el = e.target.closest('[data-track]');
-      if (el) track(el.dataset.track, { ubicacion: el.dataset.ubicacion || '' });
+      if (el) track(el.dataset.track);
     });
     if (WA_PENDIENTE) {
       console.warn('[CGC] Número de WhatsApp pendiente. Los botones apuntan a #contacto. Editar WHATSAPP en assets/js/main.js.');
@@ -756,7 +753,7 @@
     mostrarObra(Math.max(0, listaActual.indexOf(obra)));
     abrirVentanaFicha();
     entrarFicha(0, 340);
-    track('ver_ficha_obra', { obra: obraActual.id, tipo: obraActual.tipo || '' });
+    track('ver_ficha_obra');
   }
 
   function initFicha() {
@@ -940,7 +937,7 @@
         } else {
           await new Promise((r) => setTimeout(r, 1200)); // demo: que se vea la animación de envío
         }
-        track('envio_formulario', { modo: FORM_ENDPOINT ? 'real' : 'demo' });
+        track('envio_formulario');
         mostrarOk(mensaje);
       } catch {
         status.textContent = MSG_ERROR_ENVIO;

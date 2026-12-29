@@ -61,13 +61,19 @@ if (trim((string) ($_POST['website'] ?? '')) !== '') {
     responder(200, ['ok' => true]);
 }
 
-// Límite simple por IP. Se guarda un hash de la IP, no la IP.
+// Límite simple por IP. Se guardan 4 caracteres del hash: los comparten miles de direcciones y no permiten
+// recuperar la IP (el hash entero sí, probando todas).
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
 $carpeta = sys_get_temp_dir() . '/cgc-consultas';
 if (!is_dir($carpeta)) {
     @mkdir($carpeta, 0700, true);
 }
-$marca = $carpeta . '/' . hash('sha256', $ip) . '.lock';
+foreach (glob($carpeta . '/*.lock') ?: [] as $vieja) {
+    if (time() - (int) @filemtime($vieja) >= INTERVALO_MIN_SEG) {
+        @unlink($vieja);
+    }
+}
+$marca = $carpeta . '/' . substr(hash('sha256', $ip), 0, 4) . '.lock';
 if (is_file($marca) && (time() - (int) filemtime($marca)) < INTERVALO_MIN_SEG) {
     responder(429, [
         'ok' => false,

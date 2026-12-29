@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20270145">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270146">
 
   <script type="application/ld+json">
   {
@@ -55,10 +55,11 @@
   }
   </script>
 
-  <script src="assets/js/intro.js?v=20270145"></script>
-  <script src="assets/js/main.js?v=20270145" defer></script>
-  <link rel="stylesheet" href="assets/js/animaciones/index.css?v=20270145">
-  <script type="module" src="assets/js/animaciones/index.js?v=20270145"></script>
+  <script src="assets/js/intro.js?v=20270146"></script>
+  <script src="assets/js/main.js?v=20270146" defer></script>
+  <script src="assets/js/medicion.js?v=20270146" defer></script>
+  <link rel="stylesheet" href="assets/js/animaciones/index.css?v=20270146">
+  <script type="module" src="assets/js/animaciones/index.js?v=20270146"></script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -137,7 +138,7 @@
           <a class="btn btn--acento" href="#obras" data-pintar="fondo">Ver obras realizadas</a>
           <a class="btn btn--outline" href="#contacto" data-pintar="fondo"
              data-wa-msg="Hola, quiero consultar por una obra."
-             data-track="click_whatsapp" data-ubicacion="portada">Consultanos por WhatsApp</a>
+             data-track="click_whatsapp">Consultanos por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -351,7 +352,7 @@
           <p>¿Tenés un proyecto? Hablemos.</p>
           <a class="btn btn--wa" href="#contacto"
              data-wa-msg="Hola, quiero consultar por una obra."
-             data-track="click_whatsapp" data-ubicacion="banda-obras" data-pintar="fondo">Escribinos por WhatsApp</a>
+             data-track="click_whatsapp" data-pintar="fondo">Escribinos por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -398,7 +399,7 @@
             </nav>
             <div class="ficha__botones">
             <a class="btn btn--wa" id="ficha-wa" href="#contacto"
-               data-track="click_whatsapp" data-ubicacion="ficha-obra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Consultar por una obra similar</span></a>
+               data-track="click_whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Consultar por una obra similar</span></a>
             <button class="ficha__cerrar ficha__cerrar--bajo" type="button" data-cerrar aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cerrar</span></button>
             </div>
           </div>
@@ -607,7 +608,7 @@
     </section>
 
     <!-- 8. Cómo trabajamos -->
-    <section class="sec sec--gris" aria-labelledby="h2-proceso">
+    <section class="sec sec--gris" id="proceso" aria-labelledby="h2-proceso">
       <div class="wrap">
         <header class="sec__head">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -877,7 +878,7 @@
 
           <a class="btn btn--wa btn--xl contacto__wa" href="#contacto"
              data-wa-msg="Hola, quiero consultar por una obra."
-             data-track="click_whatsapp" data-ubicacion="contacto" data-pintar="fondo">Escribinos por WhatsApp</a>
+             data-track="click_whatsapp" data-pintar="fondo">Escribinos por WhatsApp</a>
 
           <ul class="contacto__datos">
             <li data-telefono hidden>
@@ -891,7 +892,7 @@
               <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
               <div>
                 <small>Correo</small>
-                <a href="mailto:info@cgcconstrucciones.com.ar">info@cgcconstrucciones.com.ar</a>
+                <a href="mailto:info@cgcconstrucciones.com.ar" data-track="click_correo">info@cgcconstrucciones.com.ar</a>
               </div>
             </li>
             <li>
@@ -899,7 +900,7 @@
               <div>
                 <small>Dirección</small>
                 <a href="https://www.google.com/maps/search/?api=1&amp;query=Dr+Marcial+Quiroga+1515,+San+Juan,+Argentina" target="_blank" rel="noopener"
-                   data-track="click_direccion" data-ubicacion="contacto">Dr. Marcial Quiroga 1515, B° Parque de Mayo, Capital, San Juan</a>
+                   data-track="click_direccion">Dr. Marcial Quiroga 1515, B° Parque de Mayo, Capital, San Juan</a>
               </div>
             </li>
           </ul>
@@ -913,7 +914,7 @@
           </div>
           <a class="btn btn--outline btn--xl contacto__como" target="_blank" rel="noopener"
              href="https://www.google.com/maps/dir/?api=1&amp;destination=Dr+Marcial+Quiroga+1515,+San+Juan,+Argentina"
-             data-track="click_como_llegar" data-ubicacion="contacto">Cómo llegar</a>
+             data-track="click_como_llegar">Cómo llegar</a>
         </div>
 
         <div class="form-card">
@@ -1004,7 +1005,7 @@
             <h3 id="ok-titulo">Recibimos tu consulta.</h3>
             <p id="ok-texto">Te respondemos a la brevedad.</p>
             <a class="btn btn--wa" id="ok-wa" href="#contacto"
-               data-track="click_whatsapp" data-ubicacion="post-formulario">¿Preferís seguir por WhatsApp?</a>
+               data-track="click_whatsapp">¿Preferís seguir por WhatsApp?</a>
             <button class="btn btn--outline" type="button" id="ok-reiniciar">Enviar otra consulta</button>
           </div>
         </div>
@@ -1041,14 +1042,14 @@
             <span>B° Parque de Mayo, Capital, San Juan</span>
             <span class="footer-mapa">Ver en el mapa →</span>
           </a>
-          <p><a href="mailto:info@cgcconstrucciones.com.ar">info@cgcconstrucciones.com.ar</a></p>
+          <p><a href="mailto:info@cgcconstrucciones.com.ar" data-track="click_correo">info@cgcconstrucciones.com.ar</a></p>
         </div>
 
         <div class="footer-atencion">
           <h3>Atención</h3>
           <p><a class="footer-wa" href="#contacto"
                 data-wa-msg="Hola, quiero consultar por una obra."
-                data-track="click_whatsapp" data-ubicacion="footer">WhatsApp <span data-wa-numero></span></a></p>
+                data-track="click_whatsapp">WhatsApp <span data-wa-numero></span></a></p>
           <p data-horario hidden></p>
           <ul class="footer-redes" data-redes hidden></ul>
         </div>
@@ -1070,7 +1071,7 @@
 
   <a class="wa-float" href="#contacto"
      data-wa-msg="Hola, quiero consultar por una obra."
-     data-track="click_whatsapp" data-ubicacion="flotante" aria-label="Escribinos por WhatsApp">
+     data-track="click_whatsapp" aria-label="Escribinos por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
